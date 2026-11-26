@@ -1,0 +1,6 @@
+"criterion","A","B"
+"Risk neutral (mean)",1,1.08
+"CVaR, level 0.25",0.56,-0.01
+"Wang, eta = -0.75",0.74,0.41
+"Power averse, eta = 1",0.8,0.69
+"CPW, eta = 0.71",0.97,1.15

@@ -1,0 +1,81 @@
+# Implications for the Biotech Industry {#sec-biotech}
+
+The argument of this book has consequences beyond the statistics of a single trial. The biotech industry is organized around experiments: companies are founded on a hypothesis, financed in rounds tied to trial readouts, and valued by investors on the probability that the next readout succeeds. A change in how evidence is weighed is a change in how the industry allocates capital.
+
+## How the industry is organized
+
+Most new medicines now originate in small and mid sized biotechnology companies and are developed further, licensed or acquired by large pharmaceutical companies. A typical biotech holds one or a few programs, raises capital in rounds sized to reach the next clinical milestone, and lives or dies on a small number of binary events. The economics of such a firm are those of the cost per approval of @sec-program, with very little diversification.
+
+## A readout is a posterior update
+
+Let $V_1$ be the value of a program if its next trial succeeds and $V_0$ its value if it fails, and let $p$ be the probability of success. Before the readout the program is worth $pV_1 + (1-p)V_0$. The readout replaces $p$ by one or zero, and the share price jumps accordingly. A Bayesian design changes this picture in two ways. Interim analyses replace one large jump with a sequence of smaller updates, as the posterior evolves. And the quantity $p$ itself is better estimated, because a design that reports predictive probabilities at its interims gives investors more than a single verdict at the end.
+
+## The value of saying no early
+
+The most valuable output of a Phase II trial is often a well founded no. Treat Phase II as a diagnostic test applied to a drug. Let $\pi$ be the prior probability that the drug works, let the Phase II trial recommend going on with sensitivity $s$ (probability of go when the drug works) and specificity $f$ (probability of no go when it does not), let $q$ be the probability that Phase III succeeds when the drug works (a drug that does not work never succeeds in Phase III), and let $c_2$ and $c_3$ be the costs of the two phases.
+
+::: {#prp-specificity}
+The probability of going to Phase III is $g = \pi s + (1-\pi)(1-f)$, the probability that a drug taken to Phase III works is $\pi s/g$, and the expected cost per approved drug is
+
+$$
+C = \frac{c_2 + g\,c_3}{\pi s q}.
+$$ {#eq-cost-approval}
+
+Specificity enters only the numerator, through $g$, and reduces $C$ by $(1-\pi)c_3/(\pi s q)$ per unit. Sensitivity enters both numerator and denominator. Raising $f$ lowers $C$ more than the same rise in $s$ whenever $(1-\pi)(s+f-1)c_3 > c_2$.
+:::
+
+::: {.proof}
+Phase III is run with probability $g$, so the expected cost per Phase II started is $c_2 + gc_3$. An approval requires that the drug works, that Phase II says go, and that Phase III succeeds, which has probability $\pi s q$. The ratio is the cost per approval. Differentiating in $f$ gives the stated rate. A rise $\delta$ in $s$ lowers $C$ by $[c_2 + (1-\pi)(1-f)c_3]\,\delta/(\pi q s(s+\delta))$, which is less than the reduction $(1-\pi)c_3\delta/(\pi s q)$ from the same rise in $f$ exactly when $(1-\pi)(s+\delta+f-1)c_3 > c_2$, and this holds for every $\delta > 0$ under the stated condition.
+:::
+
+::: {#exm-specificity}
+Take $\pi = 0.3$, $c_2 = 30$, $c_3 = 300$ (millions of dollars) and $q = 0.85$. With $s = 0.8$ and $f = 0.7$ the cost per approval is about \$809 million and only 53 percent of drugs entering Phase III work. Raising specificity to 0.9 lowers the cost to about \$603 million, and 77 percent of drugs entering Phase III work. Raising sensitivity by 0.1 instead, to 0.9 with $f = 0.7$, lowers it only to about \$758 million, against about \$706 million for raising specificity by 0.1, to 0.8.
+:::
+
+@fig-cost-approval shows the cost per approval across the whole range of specificity for three values of sensitivity.
+
+```{r}
+#| label: fig-cost-approval
+#| fig-cap: "Expected cost per approved drug (millions of dollars) against Phase II specificity, for three values of sensitivity, with $\\pi = 0.3$, $c_2 = 30$, $c_3 = 300$ and $q = 0.85$."
+#| fig-height: 3.5
+pi0 <- 0.3; c2 <- 30; c3 <- 300; q <- 0.85
+d <- expand.grid(f = seq(0.5, 0.99, by = 0.01), s = c(0.7, 0.8, 0.9))
+d$C <- (c2 + (pi0 * d$s + (1 - pi0) * (1 - d$f)) * c3) / (pi0 * d$s * q)
+ggplot(d, aes(f, C, colour = factor(s), linetype = factor(s))) + geom_line() +
+  labs(x = "Phase II specificity", y = "Cost per approval ($M)", colour = "Sensitivity", linetype = "Sensitivity") +
+  theme_minimal()
+```
+
+The lesson for a sponsor is that a Phase II design should be judged by its ability to kill drugs that do not work. ASTIN is the model: a Bayesian adaptive design over fifteen doses and placebo. Its futility rule was met at week 40. At week 48, as soon as the protocol's minimum of 500 evaluable patients was reached, its data monitoring committee recommended stopping recruitment, and the sponsor did so. In the final analysis the posterior probability of futility was 0.89 [@krams2003; @grievekrams2005]. The companion volume, Bayesian Clinical Trials, discusses it with the dose finding designs. The lesson for an investor is that a company whose Phase II designs have high specificity deserves a higher probability of Phase III success, and so of approval, than the industry base rate, and the base rate of approval is low: about 13.8 percent of programs entering Phase I reach approval, and 3.4 percent in oncology [@wong2019].
+
+## Biomarkers and enrichment
+
+@wong2019 find that programs using biomarkers to select patients have higher probabilities of success. In the language of @prp-specificity, enrichment raises $\pi$ for the population actually studied, and with it every downstream probability. @sec-heterogeneity treats the design of enrichment and the value of a companion diagnostic.
+
+## Design as an asset
+
+A small company cannot afford a large control arm for every hypothesis. Platform trials such as I-SPY 2 let several companies test drugs against a shared control under a common Bayesian model, with drugs graduating to Phase III when their predictive probability of Phase III success is high [@regbarker2009]. For a biotech this lowers the capital needed to reach a decision. For rare diseases, where patients are too few for a conventional trial, Bayesian borrowing from external controls, natural history studies or related populations may be the only route to evidence, and the January 2026 FDA draft guidance gives examples of exactly these uses [@fda2026].
+
+## Data as a prior
+
+If priors can be registered and used, then data that inform priors acquire value. Historical control data, natural history registries and real world evidence become assets that lower the cost of the next trial, through the meta analytic predictive priors of @neuenschwander2010map and @schmidli2014 or the aggregate data methods of @weber2018. The effective sample size of a prior is, in this sense, a number of patients the sponsor does not have to recruit, and it can be priced at the variable cost per patient.
+
+## Time is the largest currency
+
+For a drug with a fixed patent term, every month saved in development can add a month of exclusive sales at the end. In the companion volume, Bayesian Clinical Trials, simulations of SELECT [@lincoff2023] put the median decision of a calibrated Bayesian monitoring rule about 15 months before that of a four look group sequential design, under an assumed accrual model. For a product with billions of dollars of annual sales, the value of such a saving can exceed the entire cost of the trial.
+
+## Regulatory risk
+
+The obstacle to Bayesian designs in industry has been regulatory uncertainty: a design negotiated case by case is a risk that a small company cannot easily bear. The January 2026 draft guidance consolidates expectations for drugs and biologics in a single reference, which lowers that risk [@fda2026]. The remaining risks are a wrong prior, which a robust prior and an honest effective sample size mitigate; operational complexity, which requires statisticians and simulation infrastructure that small companies often lack; and the possibility, shown in the companion volume's simulation of REWIND [@gerstein2019], that a Bayesian rule tuned for one trial detects a marginal effect less often than a group sequential design.
+
+## Who gains
+
+Patients gain from earlier decisions and fewer patients on inferior arms. Small biotechs gain from cheaper decisions, especially cheaper no decisions. Large pharmaceutical companies gain from better information when licensing assets, because a posterior gives the probability of an effect large enough to matter for the deal, which a p value does not. Investors gain from a more accurate $p$. The cost falls on programs that would have survived a standard Phase II only by luck.
+
+::: {.callout-note title="Key points"}
+- Biotech companies are valued on the probability that the next readout succeeds, and a readout is a posterior update.
+- Phase II specificity, the ability to stop drugs that do not work, lowers the cost per approval more than the same gain in sensitivity whenever $(1-\pi)(s+f-1)c_3 > c_2$, as in @exm-specificity.
+- Biomarker enrichment, platform trials and borrowing from historical data lower the capital needed to reach a decision.
+- Data that inform priors are assets, and the effective sample size of a prior can be priced at the variable cost per patient.
+- Earlier decisions are worth most for products with a fixed patent term.
+:::

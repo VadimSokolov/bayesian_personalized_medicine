@@ -1,0 +1,88 @@
+# Utility, Quality Adjusted Life and Patient Preferences {#sec-utility}
+
+Every decision in this book depends on a utility function, and most disagreements about trial design are disagreements about utility. A regulator that holds the one sided significance level at 0.025 has chosen a utility, as the companion volume, Bayesian Clinical Trials, shows for the type I error rate. So has a sponsor that powers a trial at ninety percent, and so has a patient who refuses surgery. This chapter makes utility explicit: where it comes from, how it is measured, how it handles time and risk, and whose utility should govern which decision.
+
+## Expected utility
+
+Von Neumann and Morgenstern showed that a decision maker whose preferences over lotteries satisfy completeness, transitivity, continuity and independence ranks lotteries by the expected value of a utility function, unique up to a positive linear transformation [@vonneumann1944]. Savage extended the result to acts whose consequences depend on an unknown state, deriving subjective probabilities and utilities together [@regsavage1954]. The upshot for this book is that a coherent decision maker facing uncertainty about a treatment effect should choose the action that maximizes posterior expected utility, which is the Bayes rule of @sec-foundations applied to the observed data.
+
+The axioms are normative, not descriptive. Patients and physicians violate them: they weigh losses more than gains, overweight small probabilities, and regret. @sec-modal-doctor notes extensions for loss aversion and ambiguity aversion. The working position of this book is that expected utility is the right standard for a decision that will be justified to others, such as a trial design or a licensing decision, and that a patient's own deviations from it are information about the patient's utility, not errors to be corrected.
+
+## Utility in health: the quality-adjusted life year
+
+A quality-adjusted life year (QALY) weights a year of life by a health related quality of life score $q\in[0,1]$, with one for full health and zero for death. Some value sets also give states rated worse than death a negative weight. A year with $q = 0.8$ counts as 0.8 QALYs. The QALY makes length and quality of life commensurable, so that a treatment that extends life with side effects can be compared with one that improves quality without extending it.
+
+Decompose a patient's future after treatment into phases $j = 1,\dots,J$ with weights $q_j$ and durations $\tau_j(\theta,a)$, depending on the disease state $\theta$ and the action $a$, and let $T_j = \sum_{k\le j}\tau_k$. With continuous discounting at rate $r$,
+
+$$
+U(\theta,a) = \mathbb{E}\sum_{j=1}^J q_j\,\frac{e^{-rT_{j-1}} - e^{-rT_j}}{r}.
+$$ {#eq-qaly}
+
+The decomposition separates the morbidity profile, the $q_j$, from the time profile, the $\tau_j$, and allows each to be calibrated from its own literature. @sec-modal-doctor builds the full model for localized prostate cancer, with phases for recovery from surgery, stable disease after treatment, surveillance, androgen deprivation, chemotherapy and metastatic disease.
+
+## Measuring quality of life
+
+Three methods elicit $q$ for a health state.
+
+**The standard gamble.** The respondent chooses between living in the state for certain and a gamble giving full health with probability $p$ and immediate death with probability $1-p$. The probability $p$ at which the respondent is indifferent is the utility of the state. The method is grounded in expected utility theory, but it mixes attitudes to risk with attitudes to the state.
+
+**The time tradeoff.** The respondent chooses between $t$ years in the state and $x<t$ years in full health. The ratio $x/t$ at indifference is the utility. The method avoids gambles but assumes that utility is linear in time.
+
+**Preference based instruments.** Questionnaires such as the EQ-5D classify a patient's state on a few dimensions, and a value set derived from population surveys converts the classification to a utility. These are what health technology assessment agencies use [@nice_methods_2022], because they can be administered in trials at scale.
+
+For decisions about an individual patient, as in @sec-modal-doctor, the patient's own utilities are what matter, and they can differ greatly from population values. One patient in that chapter placed great weight on certainty and accepted surgical morbidity; Andy Grove placed great weight on avoiding surgical morbidity. Each choice was consistent with that patient's own utilities, and Grove's departs from what population values recommend.
+
+## Discounting
+
+A year of health in the future is usually valued less than a year now. With $r = 0.02$ a year thirty years from now is worth $e^{-0.6}\approx`r round(exp(-0.6), 2)`$ of a year today; with $r = 0.05$ it is worth $e^{-1.5}\approx`r round(exp(-1.5), 2)`$. NICE in England discounts both costs and health benefits at 3.5 percent [@nice_methods_2022]; the Institute for Clinical and Economic Review in the United States uses 3 percent [@icer2024referencecase].
+
+The choice matters most for treatments whose costs come early and benefits late, such as prevention and curative surgery. A health system with a higher discount rate prefers treatments with earlier benefits and later harms. Physician and patient can therefore disagree on the best action even when they agree on the posterior, a second axis of disagreement independent of the modal versus posterior wedge of @sec-modal-doctor. That chapter shows that for an intermediate risk prostate cancer patient the Bayes action is robust to the discount rate but its advantage is not: the QALY gain from surgery falls substantially as $r$ rises, because the losses it prevents occur late.
+
+## Risk attitude and certainty equivalents
+
+A risk neutral decision maker ranks treatments by expected QALYs. A risk averse one also cares about the spread. With exponential utility $u(x) = -e^{-\alpha x}$ and normally distributed outcomes, the certainty equivalent is exactly
+
+$$
+\mathrm{CE}_\alpha(U) = \mathbb{E}[U] - \frac{\alpha}{2}\mathrm{Var}(U),
+$$ {#eq-ce}
+
+and for other distributions this is a second order approximation. A treatment with slightly lower expected QALYs but much lower variance can be preferred by a risk averse patient. A variance of this kind can also come from uncertainty about the probabilities themselves. If $U=\sum_k \pi_k U_k$ is the expected utility over outcome states and the probability vector $\pi$ has a hierarchical prior, then $\mathrm{Var}(U)$ in @eq-ce is the spread of expected utility across plausible probability vectors, and $\alpha$ penalizes that spread. This is aversion to uncertainty about the probabilities (ambiguity aversion in the smooth sense), not aversion to outcome risk: for a patient who maximizes expected utility, a prior that leaves the mean of $\pi$ unchanged leaves the distribution of the outcome, and so the decision, unchanged. @sec-modal-doctor uses the penalized form in this sense, and finds that for a low risk prostate cancer patient the advantage of active surveillance over surgery shrinks as $\alpha$ increases and reverses above about 4, because the expected utility of surveillance is the more uncertain.
+
+## Utilities for trial design
+
+At the level of a trial, the utility must combine the outcomes of patients in the trial, the outcomes of patients treated afterwards, and costs. A simple and widely used form, going back to @anscombe1963 and @colton1963, is
+
+$$
+U(\text{design}, \delta) = N\cdot|\delta|\cdot\mathbf{1}\{\text{correct choice}\} - n\cdot c - \text{harm to patients on the inferior arm},
+$$
+
+where $\delta$ is the treatment effect per patient, $N$ the number of patients treated after the trial, $n$ the trial sample size and $c$ the cost per trial patient, which leads to the square root rule of the companion volume and @sec-voi. In early phase trials the utility is over efficacy and toxicity, elicited as in the dose finding chapter of the companion volume. In platform trials it may include the value of information passed to the next trial. Writing the utility down is often the most valuable step in a design discussion, because it exposes disagreements that a power calculation hides.
+
+## Money: net monetary benefit
+
+A payer must compare health gains with costs. With willingness to pay $\lambda$ per QALY, the net monetary benefit of a treatment against a comparator is
+
+$$
+\mathrm{NMB} = \lambda\,\Delta E - \Delta C,
+$$ {#eq-nmb}
+
+where $\Delta E$ is the incremental QALYs and $\Delta C$ the incremental cost. The treatment is cost effective when $\mathrm{NMB} > 0$. When $\Delta E > 0$ this is equivalent to the incremental cost effectiveness ratio $\Delta C/\Delta E$ being below $\lambda$. Uncertainty about $\Delta E$ and $\Delta C$ is summarized by the probability that $\mathrm{NMB} > 0$ as a function of $\lambda$, the cost effectiveness acceptability curve, which is a posterior probability. @claxton1999 argued that the decision should be made on expected net benefit, with the uncertainty used only to value further research, an argument developed through the expected value of information in @sec-voi.
+
+## Whose utility
+
+The sponsor, the regulator, the payer, the physician and the patient each have a utility, and a single decision rule cannot serve all of them. The regulator's utility, in which a false approval exposes the whole population, properly governs licensing. The patient's utility, which is personal, properly governs treatment choice among licensed options. The payer's utility, which trades health against money for a population, governs reimbursement. Many of the conflicts in drug development are attempts to make one of these utilities serve the decisions of another, and the clearest thinking comes from keeping them apart.
+
+## Key points
+
+- Expected utility is the standard for a decision that must be justified to others; a patient's departures from it are information about the patient's utility.
+- The QALY separates the quality profile from the time profile, and discounting, risk attitude and willingness to pay are further choices that can change the best action.
+- Quality of life weights come from the standard gamble, the time tradeoff or preference based instruments, and for an individual patient the patient's own weights are what matter.
+- A treatment is cost effective when its net monetary benefit is positive, and the cost effectiveness acceptability curve gives the posterior probability of that as a function of willingness to pay.
+- The regulator, the payer, the physician and the patient hold different utilities, and each decision should be governed by the utility of the party it belongs to.
+
+::: {.callout-tip title="Discussion questions"}
+1. A patient is indifferent between ten years with chronic angina and a gamble giving ten years in full health with probability 0.85 and death with probability 0.15. What is the standard gamble utility of the angina state? What would a time tradeoff of eight years in full health imply?
+2. Compute the discounted QALYs of thirty years at $q = 0.95$ with $r = 0.02$ and $r = 0.05$. Compare with Patient A's figures of about 21.3 QALYs at $q = 0.95$ and 20.0 at $q = 0.90$, both at $r = 0.02$, in @sec-md-qaly, and explain any difference.
+3. Show that for exponential utility and normal outcomes the certainty equivalent is exactly $\mathbb{E}[U]-(\alpha/2)\mathrm{Var}(U)$.
+4. A new drug gives 0.3 additional QALYs at an additional cost of \$45,000. At what willingness to pay is it cost effective? If $\Delta E\sim N(0.3,0.1^2)$, what is the probability that it is cost effective at \$100,000 per QALY, treating the cost as known?
+:::

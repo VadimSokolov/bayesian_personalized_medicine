@@ -1,0 +1,31 @@
+# Preface {.unnumbered}
+
+This book is about how to decide well when the evidence is uncertain and the consequences differ from one person to the next. It starts with the decision faced by one patient: which treatment to take, when to take it, and what a test result should change. It then turns to value and economics: what a development program, a trial, or a piece of information is worth, how a regulator's rules shape what sponsors report, and what follows for the firms that run the experiments. The thread through both parts is the same. A decision needs a probability model of what is unknown, a utility that says what the outcomes are worth, and a rule that combines them, which is to choose the action with the highest expected utility.
+
+The first part works at the scale of a person. We set out the decision theory that justifies the posterior as the basis for action, and define utility and the quality adjusted life year. We then follow two patients who chose between prostate cancer treatments by their own calculation, and use their case to show where a decision for one person departs from a decision for a population. Later chapters cover the timing of treatment, causal effects and causal decisions, heterogeneity of treatment effects, worked decisions in the clinic, and the interpretation of diagnostic tests whose accuracy is itself uncertain. The second part moves to the sponsor and the regulator. It treats the economics of a development program, the value of information, regulatory approval as a mechanism designed by the regulator, and the implications for the biotechnology industry. The last chapter covers the computation that makes these methods usable.
+
+We wrote the book for statisticians, clinical researchers and health economists who make or advise on these decisions, and for graduate students in those fields. The reader needs probability and basic Bayesian statistics: Bayes' theorem, conjugate priors, posterior and predictive distributions, and the idea of a hierarchical model. Calculus and some linear algebra are assumed. Decision theory, causal inference and the economics of drug development are introduced as they are needed, and each term is defined where it first appears. The appendices collect the distributions and the notation.
+
+This volume is a companion to *Bayesian Clinical Trials*, which treats the design, analysis and regulation of trials (DOI 10.5281/zenodo.24147174). That volume asks how to run a trial and what a regulator should demand of it. This one asks what the trial's result means for a particular patient and what the trial was worth to those who paid for it. The two can be read in either order. Where this book uses notation or results from the companion, it says so and gives the reference, and it does not repeat the derivations.
+
+The chapters include R code. Short computations, such as a conjugate update, a closed form utility, or a small table or plot, appear with the text; in the HTML edition the code can be unfolded from the page. Heavy computations, such as simulation studies, Markov chain Monte Carlo and sweeps over designs, are run once in scripts in the `code/` folder. Their outputs appear in the chapters as static figures and tables, and the caption or the text names the script that produced them. Numbers in the text come from the code in the chapter, from one of these scripts, or from a cited source, so a reader can reproduce each one. A full build of the book does not wait on a long computation.
+
+We have checked the claims attributed to other authors against their papers, and any error that remains is ours.
+
+Alexandra Sokolova, Vadim Sokolov and Nicholas G. Polson
+
+The figures are in color in the digital editions (the PDF linked from the book's DOI and the HTML edition). In the printed book they appear in grayscale.
+
+# Copyright and license {.unnumbered}
+
+Copyright © {{< meta book-year >}} Alexandra Sokolova, Vadim Sokolov and Nicholas G. Polson. First edition, {{< meta book-year >}}.
+
+::: {.content-visible when-meta="book-has-isbn"}
+Paperback ISBN: {{< meta book-isbn >}}
+:::
+
+::: {.content-visible when-meta="book-has-doi"}
+Digital Object Identifier (DOI): [{{< meta book-doi >}}](https://doi.org/{{< meta book-doi >}})
+:::
+
+License: distributed under the Creative Commons Attribution 4.0 International License (CC BY 4.0), <https://creativecommons.org/licenses/by/4.0/>: you may copy, share and adapt this book for any purpose, provided you credit the authors. The code is released under the MIT License.

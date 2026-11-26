@@ -1,0 +1,122 @@
+# book.yaml: the facts about the book, kept in one place.
+# bookrepo.py generates RESULTS.md, CITATION.cff, the README block and the summary blocks from this file and results.yaml.
+# The books website reads it too. Guide: references/repository.md of the book-writing skill.
+
+slug: bayesian_personalized_medicine                     # lowercase letters, digits and underscores; also the name of the book's page on the site
+title: "Bayesian Personalized Medicine"
+subtitle: "Utility, Value and Decision"
+authors:
+  - given: "Alexandra"
+    family: "Sokolova"
+    orcid: ""
+    affiliation: "Oregon Health & Science University"
+  - given: "Vadim"
+    family: "Sokolov"
+    orcid: "0000-0002-6618-2965"
+    affiliation: "Department of Systems Engineering and Operations Research, George Mason University"
+  - given: "Nicholas G."
+    family: "Polson"
+    orcid: ""
+    affiliation: "Booth School of Business, University of Chicago"
+credit_names: "Sokolova, Sokolov and Polson"                 # how a citation names the authors, e.g. "Polson and Sokolov"; empty: built from the family names
+year: 2026
+edition: "1"
+version: "1.0.0"                 # the release tag is v<version>
+date_released: "2026-11-26"                # YYYY-MM-DD, set at release
+publisher: "Independently published"                    # "Independently published" (the imprint KDP shows for a free KDP ISBN)
+# no isbn: a free KDP ISBN may be used only on KDP, so it goes on the ISBN line of kdp.md (private) and is not printed in
+# the PDF unless kdp.md says "ISBN on the copyright page: yes" (kdp.py interior); this file is published (references/publishing.md)
+doi: "10.5281/zenodo.24562216" # this edition's DOI; zenodo.py reserve writes it before the final build
+license_text: CC-BY-4.0          # text, figures and PDF
+license_code: MIT
+repository: https://github.com/VadimSokolov/bayesian_personalized_medicine   # the public repository; its name is the slug
+site_page: https://vsokolov.org/books/bayesian_personalized_medicine/    # the book page on the website; its PDF link is the GitHub release asset
+language: en
+print_url: ""                    # where to buy the printed book (optional)
+html_url: "https://vsokolov.org/bayesian_personalized_medicine/"                     # Quarto books only: where the HTML edition (the book as a website) is served, https://vsokolov.org/<repository>/
+cover_image: pdf/cover.jpg                  # front cover image (PNG or JPEG, about 1600 px tall) in the repository, e.g. pdf/cover.png
+pdf: pdf/bayesian_personalized_medicine.pdf              # the released PDF; bookrepo.py pdf copies the build here
+keywords: ["Bayesian decision theory", "personalized medicine", "expected utility", "quality adjusted life years", "value of information", "causal inference", "heterogeneous treatment effects", "diagnostic testing without a gold standard", "medical decision making", "health economics", "regulation of clinical trials", "R"]                     # 5 to 12 search terms
+short_description: "Bayesian decision theory for one patient and for health systems: utility and QALYs, the modal doctor versus the Bayesian patient, screening schedules, causal effects, diagnosis without a gold standard, value of information and the regulation of trials, with R code."
+description: |
+  This book applies Bayesian decision theory to the treatment of one patient and to the decisions of the health systems, sponsors and regulators that pay for and license treatments. It is the companion to Bayesian Clinical Trials, which covers the design and monitoring of trials; this book takes the trial's evidence to the decisions it should inform.
+
+  The first part is about decisions for one patient. It sets out expected utility and quality adjusted life years, then follows a real case of localized prostate cancer: a patient who computed his own expected utility from the published nomograms and reached a different choice from his physicians. We show that a physician who reasons from the most likely disease state and a patient who reasons from the whole posterior can disagree, give a lower bound on the gap, and build priors that carry a nomogram's stated calibration into the decision. Later chapters derive a square root law for screening intervals, set out causal effects as accounting identities computed from one posterior, estimate heterogeneous treatment effects, and estimate disease prevalence and test accuracy when no gold standard exists.
+
+  The second part is about value. It prices a drug development program, computes the expected value of sample information for a trial and shows that the optimal trial size grows with the square root of the population that will be treated, argues that regulators should register the sponsor's prior rather than restrict its analysis plan, models several sponsors exploring the same target as a problem of shared information, and closes with computation and the use of AI agents in trial work.
+
+  Every number comes from short R code shown with the text or from scripts that accompany the book.
+source:
+  format: quarto
+  dir: .
+  main: index.qmd
+  aux: index.aux       # kept by the PDF build when _quarto.yml sets latex-clean: false
+  toc: index.toc
+  pdf: "_book/Bayesian-Personalized-Medicine.pdf"  # the built PDF; its name follows the book title or output-file
+  meta: bookmeta.yml   # generated: book-doi, book-version ...; list it under metadata-files in _quarto.yml
+macros: ""                       # the file that defines the book's macros, e.g. source/main.tex
+code_dir: code             # empty if the book has no code
+environments: {}                 # printed names that \newtheorem does not declare, e.g. {thm: Theorem}
+related_papers:                  # the authors' own works that results come from; KEY is used in results.yaml origin
+  - key: polson2026causality
+    citation: "Polson and Sokolov (2026), Bayesian Causality: Models, Accounting and the Bayesian Alternative to Double Machine Learning, version 1.2.1, doi:10.5281/zenodo.23985916"
+    url: "https://doi.org/10.5281/zenodo.23985916"
+  - key: polson2026reg
+    citation: "Polson (2026), Regulate the prior, not the protocol: clinical trials as market design, working paper"
+    url: ""
+#  - key: smith2026x
+#    citation: "Smith and Jones (2026), Title of the paper, arXiv:2601.00001"
+#    url: https://arxiv.org/abs/2601.00001
+chapters:
+  - key: "1"
+    title: "Decision Theory for Trials"
+    stem: 01_decision_theory_for_trials
+  - key: "2"
+    title: "Utility, Quality Adjusted Life and Patient Preferences"
+    stem: 02_utility_quality_adjusted_life_and_patient_preferences
+  - key: "3"
+    title: "Modal Doctor, Bayesian Patient"
+    stem: 03_modal_doctor_bayesian_patient
+  - key: "4"
+    title: "The Timing of Treatment"
+    stem: 04_the_timing_of_treatment
+  - key: "5"
+    title: "Causal Effects: Models, Accounting and Randomization"
+    stem: 05_causal_effects_models_accounting_and_randomization
+  - key: "6"
+    title: "Heterogeneity and Individualized Treatment Rules"
+    stem: 06_heterogeneity_and_individualized_treatment_rules
+  - key: "7"
+    title: "Causal Decisions"
+    stem: 07_causal_decisions
+  - key: "8"
+    title: "Worked Personalized Decisions"
+    stem: 08_worked_personalized_decisions
+  - key: "9"
+    title: "Diagnosis and Test Accuracy"
+    stem: 09_diagnosis_and_test_accuracy
+  - key: "10"
+    title: "The Economics of a Development Program"
+    stem: 10_the_economics_of_a_development_program
+  - key: "11"
+    title: "The Value of Information"
+    stem: 11_the_value_of_information
+  - key: "12"
+    title: "Regulatory Mechanisms and Strategic Experimentation"
+    stem: 12_regulatory_mechanisms_and_strategic_experimentation
+  - key: "13"
+    title: "Implications for the Biotech Industry"
+    stem: 13_implications_for_the_biotech_industry
+  - key: "14"
+    title: "Computation and AI Agents"
+    stem: 14_computation_and_ai_agents
+  - key: "A"
+    title: "Distributions and Conjugate Updates"
+    stem: A_distributions_and_conjugate_updates
+  - key: "B"
+    title: "Notation"
+    stem: B_notation
+style:
+  forbid: ["—", "–"]             # characters that may not appear in published text
+  no_hyphenated_words: true
+  allow_hyphenated: []           # words that keep their hyphen, e.g. names

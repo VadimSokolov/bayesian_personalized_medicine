@@ -1,0 +1,350 @@
+# Modal Doctor, Bayesian Patient {#sec-modal-doctor}
+
+A physician who prescribes from the most likely disease state and a patient who weighs the whole posterior solve different problems, and the difference is not one of scale. The chapter develops it through two prostate cancer decisions made by patients who did their own calculations, and builds a decision framework from what they noticed.
+
+## Patient A
+
+In autumn 2004, Patient A, a 55 year old senior social scientist at a major American research university, in robust health, was diagnosed with localized prostate cancer. The biopsy showed Gleason score 6 ($3+3$), the lowest grade usually treated as cancer, the clinical stage was T1b (cancer found incidentally, not felt on examination), and the prostate specific antigen (PSA) level was 1.9 ng/mL. By any standard risk classification this was low risk disease. His parents had both lived into their late eighties, so on actuarial tables he could expect another twenty five to thirty years of life.
+
+His urologists offered three options. The first was open radical retropubic prostatectomy (surgical removal of the prostate) with extended pelvic lymph node dissection, by a surgeon ($S_1$) with approximately two thousand prior cases at a high volume academic center. The second was robot assisted laparoscopic radical prostatectomy without nodal dissection, by a surgeon ($S_2$) with one hundred forty prior cases, only two of them on patients with prior prostatic surgery. The third was external beam radiation therapy. Watchful waiting, the predecessor of contemporary active surveillance protocols, was mentioned but not recommended.
+
+Rather than defer to the recommendation, Patient A, accustomed to formal modeling in his own discipline, sat with the published nomograms (prediction tools that turn a patient's findings into probabilities) and computed his own quality adjusted life expectancy under each option. He then sent the calculations, in a long letter, to a physician colleague (Larry), with one question: what am I missing?
+
+The Partin tables [@mdPartin1997], then the standard pre operative nomogram for prostate cancer, gave Patient A point estimates $\hat\pi = (0.61, 0.35, 0.02, 0.02)$ for the four pathological states: organ confined disease (OC), capsular penetration (CP), seminal vesicle involvement (SVI), and lymph node involvement (LNI). The calibration footnote stated that the nomogram was "accurate within 10%" of the true value 67% of the time for OC, 60% for CP, 80% for SVI, and 83% for LNI. Patient A immediately recognized that this was non trivial calibration uncertainty: the LNI probability for him personally could plausibly be several times the 2% point estimate.
+
+For the quality adjusted life year (QALY) calculation (@sec-utility) he adopted a 30 year planning horizon, a personal discount rate $r = 0.02$, and a step function decrement in health related quality of life (HRQL) following surgery. At a 5% decrement the surgical cure branch gave approximately 21.3 QALYs; at 10%, approximately 20.0. The alternative was laparoscopic prostatectomy without nodal dissection, which forgoes the dissection's morbidity but accepts the 2% tail risk of missed lymph node involvement. He estimated the loss in the missed LNI branch at 8 to 12 QALYs; multiplied by 2%, the expected loss from foregoing dissection was small in absolute terms but substantially exceeded the dissection's morbidity cost of 0.05 to 0.10 QALY.
+
+His conclusion was unambiguous: the Bayes optimal action was open radical prostatectomy with extended pelvic lymph node dissection by surgeon $S_1$. "It just seems a total no brainer to me," he wrote, "as long as the incontinence rate of the surgeon involved is around one or two percent, on the basis of which I'm assuming the step function loss is small. The sex stuff can go hang, as far as I'm concerned. So I just don't see the big decision here."
+
+## Three observations
+
+Three points in the correspondence are the methodological seeds of the chapter.
+
+The first concerns the asymmetry between physician and patient reasoning. Patient A wrote: "we are in EXACTLY the same place about decisions by the mode and decisions at the extreme. The doctor thinks one way, the patient (or at least the sophisticated patient) the other." Larry's reply confirmed it: "my guess is that the urologists are thinking, we can almost certainly cure this guy without doing anything too nasty to him, why be aggressive when it increases the probability of cure only a little bit? Physicians are taught to think this way. It's different to think of things in population terms (and for other people) than to think about them as an individual patient with one life." On a population, low prevalence tail outcomes are diluted by the much larger modal mass; on a single life, they are not.
+
+The second concerns calibration. The Partin nomogram was built on roughly four thousand cases, but its calibration footnote made clear that the population level estimate could differ from the truth by ten percentage points or more in a non trivial fraction of cases. Standard practice in 2004, and standard practice now, is to plug the point estimate into expected utility calculations as if it were known with certainty. Patient A's instinct was that this was wrong: the nomogram's stated accuracy should propagate into the decision.
+
+The third concerns the information yield of the treatments themselves. In a handwritten note Patient A wrote: "Radiation $\to$ no surgery afterwards (as fryed!) $\to$ hence learn no information." Radiation destroys tissue in a way that prevents subsequent pathological staging; surgery does not. PSA following radiation is also a less reliable marker. Hence radiation, even where its direct utility looked similar to surgery, carried a hidden cost: it foreclosed all subsequent updating of the disease state posterior. By symmetric logic, surgery with extended lymph node dissection carried a hidden benefit beyond its direct utility: it converted the patient's posterior over the disease state into something close to a point mass.
+
+## A second case: Andy Grove
+
+Patient A's calculation is not the first of its kind. Nine years earlier, in 1995, Andrew Grove, then CEO of Intel, received the same diagnosis and conducted a self directed investigation, published as a *Fortune* cover story the following year [@grove1996]. He began with a long review paper by Thomas Stamey, then head of urology at Stanford, and looked up his own clinical findings in the Johns Hopkins tables, which gave him about a 60% chance of extracapsular extension. Grove, like Patient A, refused to accept the modal physician recommendation; like Patient A, he plotted the published data himself. Unlike Patient A, who chose radical prostatectomy, Grove chose high dose rate implant radiation (brachytherapy) combined with external radiation and hormones, a treatment his urologists did not recommend and which, in the framework below, is the canonical posterior absorbing action.
+
+The juxtaposition is instructive. Both patients departed from the modal physician recommendation, in opposite directions. For Grove the modal recommendation was surgery (one of his urologists, asked what he himself would choose, answered: "You know, all through medical training, they drummed into us that the gold standard for prostate cancer is surgery. I guess that still shapes my thinking."), and he rejected it for radiation. Patient A's urologists, on Larry's reading, favored the less aggressive option, and he rejected that for the most aggressive one. Their utility functions differed: Grove weighted surgical morbidity (incontinence, impotence) heavily and accepted the informational cost of radiation; Patient A weighted information acquisition heavily and accepted surgical morbidity. The framework below places Patient A's choice as a posterior rule decision departing from the modal rule, and quantifies the gap for him (@sec-md-2026).
+
+## The case in Bayesian terms {#sec-md-framework}
+
+Each of the three observations has a clean answer in Bayesian decision theory. The classical apparatus is mature [@mdBerger1985; @mdRobert2007; @parmigiani2009], and the closely related apparatus for clinical trial design and adaptive sequential decisions is developed by @berry1985, @regberry1996 and @berry2010.
+
+Let $\theta \in \Theta$ denote the latent disease state, partitioned in the prostate cancer setting into the four ordered Partin states $\Theta = \{\text{OC}, \text{CP}, \text{SVI}, \text{LNI}\}$ ranked by severity. Let $a \in \mathcal{A}$ be a treatment action; in 2004, $\mathcal{A} = \{a_{\text{RP}^{+}}, a_{\text{RP}^{-}}, a_{\text{EBRT}}, a_{\text{WW}}\}$ (radical prostatectomy with nodal dissection, without, external beam radiation, watchful waiting). Let $x = (\text{Gleason}, T\text{ stage}, \text{PSA})$ be the pre treatment observables; for Patient A, $x = (6, \text{T1b}, 1.9)$. The patient's preferences are encoded by a utility $U(\theta, a)$, taken throughout to be discounted quality adjusted life expectancy (@sec-md-qaly).
+
+Given a prior $\pi(\theta \mid x)$, in the case the Partin point estimate $\hat\pi = (0.61, 0.35, 0.02, 0.02)$, the Bayes action is
+
+$$
+a^*(x) = \arg\max_{a \in \mathcal{A}}\, \mathbb{E}_\pi[U(\theta, a) \mid x],
+$$ {#eq-md-bayes-action}
+
+and a patient using any other rule $\delta : \mathcal{X} \to \mathcal{A}$ incurs Bayes risk $R(\delta) = \mathbb{E}_x \mathbb{E}_\pi [U(\theta, a^*(x)) - U(\theta, \delta(x)) \mid x] \geq 0$. The questions raised by the case concern (i) what $\pi$ should be when a published prior comes with stated accuracy intervals; (ii) what $\delta$ describes actual physician practice; and (iii) how $\mathcal{A}$ should be enriched to account for the information yield of actions. The basic apparatus of @eq-md-bayes-action and the comparison of physician and patient utilities are developed by @parmigiani2009 (Chapters 5 and 6); what follows extends rather than reproduces it.
+
+## Calibrated priors from nomograms {#sec-md-priors}
+
+Patient A's second observation was that the Partin nomogram came with a stated accuracy interval but was treated in practice as if it were exact. In his words: "83% of the time, if we investigated a hundred guys presenting Gleason 6, T1b, and PSA below 4, we would find 12% or less of them with lymph node involvement. The other 17% of the time we would find more than 12%." He then attempted, informally, to convert this calibration into a binomial confidence band on $\pi_{\text{LNI}}$. The hierarchical Beta construction below is the formal version. Calibration statements of the form "accurate within $\varepsilon$ with probability $c$" accompany some published nomograms, such as the Partin tables [@mdPartin1997]. Each implies that the point estimate $\hat\pi(\theta \mid x)$ is itself a random variable.
+
+For each state $\theta_k$ with point estimate $\hat\pi_k$ and stated probability $c_k$ that the truth lies within $\pm\varepsilon$ of $\hat\pi_k$, take $\pi_k \sim \text{Beta}(n_k\hat\pi_k, n_k(1-\hat\pi_k))$ with $n_k$ satisfying
+
+$$
+\Pr(|\pi_k - \hat\pi_k| \leq \varepsilon) = c_k.
+$$ {#eq-md-calibration}
+
+The mean of this Beta is $\hat\pi_k$ for every $n_k$, so the interval condition alone determines $n_k$, up to numerical solution. The effective sample size $n_k$ measures calibration strength: tight intervals give large $n_k$, loose intervals small. The posterior mean over $\theta$ is preserved; what changes is its variance and tail behavior. Expected utility is linear in the state probabilities, so under the hierarchical prior it equals the plug in value; the hierarchical prior changes the decision only through criteria that depend on higher moments, such as the certainty equivalent of @sec-md-2026.
+
+For $\hat\pi_k$ near 0 or 1 the calibration conditions break down. The interval probability $\Pr(|\pi_k - \hat\pi_k| \leq \varepsilon)$ as a function of $n_k$ is U shaped: a J shaped Beta with mass near zero and a tightly concentrated Beta around $\hat\pi_k$ both give an interval probability near one, so strict moment matching admits no solution or two. There are two remedies. The first replaces the absolute interval $\hat\pi_k \pm \varepsilon$ with a relative one, $\hat\pi_k(1 \pm \varepsilon_{\text{rel}})$, which is well posed whenever calibration is reported in relative terms. The second anchors $n_k$ to a clinical decision threshold, choosing $n_k$ so that a designated quantile $q$ of the Beta equals the threshold above which treatment changes (for example 5% for nodal dissection). The chapter uses the second for the low prevalence states.
+
+For the 2026 Partin LNI prediction with $\hat\pi_{\text{LNI}} = 0.01$ and a 5% threshold for nodal dissection (an illustrative value), anchoring $n$ so that the 97.5th percentile equals 0.05 gives $\text{Beta}(0.494, 48.90)$, with 95% credible interval from 0.00001 to 0.050 for $\pi_{\text{LNI}}$. The convenient approximation $\text{Beta}(1, 99)$ has the same mean but its 97.5th percentile is only 0.037. A patient whose modal disease state is organ confined therefore carries non trivial mass on lymph node involvement well above the headline 1% figure, and this tail mass enters the certainty equivalent of @sec-md-2026, though not expected utility, which depends only on the mean.
+
+```{r}
+#| label: calib-check
+source("code/03-helpers.R")
+b <- calib_thr(0.01, 0.05, 0.975)
+round(c(b, q975 = qbeta(0.975, b[1], b[2]), q975_beta1_99 = qbeta(0.975, 1, 99)), 3)
+```
+
+The anchor requires a choice of quantile $q$. The natural default is $q = 0.975$, matching a two sided 95% credible interval. @tbl-md-anchor covers the low risk patient of @sec-md-2026 under three anchors that span the plausible range. For each anchor it gives the ranking of the five actions under $\text{CE}_{10}$ (the certainty equivalent at aversion coefficient 10, defined in @sec-md-2026) and the aversion coefficient at which RP+ overtakes active surveillance. Under $\text{CE}_{10}$ RP+ ranks first at every anchor, and the anchor changes only the order below it. The switch point moves much more: RP+ overtakes active surveillance at a coefficient of about 2.3 when $q = 0.95$, 4.1 when $q = 0.975$ and 6.2 when $q = 0.99$. A smaller $q$ gives a smaller effective sample size, which widens the prior on the tail state probabilities without changing their mean. The certainty equivalent penalizes the extra spread in expected utility, and active surveillance does worst in those states. At the boundary of low prevalence calibration the recommended action for a patient with a given aversion coefficient can depend on the choice of calibration quantile, and analysts should report this sensitivity rather than commit silently to a default.
+
+```{r}
+#| label: tbl-md-anchor
+#| tbl-cap: "Calibration anchor sensitivity for the low risk patient at $r = 0.02$. The boundary Beta is anchored so that its $q$th quantile equals 0.05. The next columns give the best action and the full ranking under $\\text{CE}_{10}$; the last gives the aversion coefficient at which RP+ overtakes AS."
+set.seed(42)
+nm <- c(AS = "AS", RPp = "RP+", RPm = "RP-", EBRT = "EBRT", HIFU = "HIFU")
+tab <- do.call(rbind, lapply(c(0.95, 0.975, 0.99), function(q) {
+  h <- hyper_low(q); rk <- names(sort(ce(h, 0.02, 10), decreasing = TRUE))
+  d0 <- diff(ce(h, 0.02, 0)[c("RPp", "AS")]); d2 <- diff(ce(h, 0.02, 2)[c("RPp", "AS")])  # AS minus RP+, linear in alpha
+  data.frame(q = q, shape1 = round(h$LNI[1], 3), shape2 = round(h$LNI[2], 2), n = round(sum(h$LNI), 1),
+             best = nm[rk[1]], ranking = paste(nm[rk], collapse = " > "), switch = round(2 * d0 / (d0 - d2), 1))
+}))
+kable(tab, row.names = FALSE)
+```
+
+The construction connects to the empirical Bayes literature on calibrated posterior summaries [@mdEfron2014]. It uses published calibration statements as the elicitation device for the hyperprior, which makes it operational for any nomogram with a published calibration plot. @parmigiani2009 treat priors as elicited or empirical Bayes but do not address the layered case where the elicited prior is itself a published statistical artifact with stated accuracy. The general philosophy of treating the prior as a quantity to be elicited and refined is also developed by @regberry1996 and underlies much of the Bayesian clinical trial design literature [@berry1985; @berry2010].
+
+## The modal doctor and the Bayesian patient {#sec-md-wedge}
+
+Patient A's first observation, "decisions by the mode and decisions at the extreme", and Larry's reply, "physicians are taught to think this way", describe a systematic asymmetry between physician and patient reasoning. Two decision rules make it precise. The MAP (maximum a posteriori) rule selects the action maximizing utility under the modal disease state, $\hat\theta(x) = \arg\max_\theta \pi(\theta \mid x)$:
+
+$$
+\delta_{\text{MAP}}(x) = \arg\max_a U(\hat\theta(x), a).
+$$ {#eq-md-map}
+
+The posterior, or Bayes, rule selects the action maximizing expected utility under the full posterior:
+
+$$
+\delta_{\text{B}}(x) = \arg\max_a \mathbb{E}_\pi[U(\theta, a) \mid x].
+$$ {#eq-md-bayes-rule}
+
+The rules coincide when the utility advantage of aggressive treatment does not change with severity, and can diverge when it does. The empirical claim, suggested by the Patient A correspondence, is that physician practice approximates $\delta_{\text{MAP}}$; decision aids that compute expected utility across all states implement $\delta_{\text{B}}$.
+
+::: {#prp-md-divergence}
+## Severity monotone divergence
+
+Suppose the states are ordered by severity $\theta_1 \leq \cdots \leq \theta_K$ and the actions are ordered by aggressiveness. Suppose $U(\theta, a)$ has increasing differences in $(\theta, a)$: for $a'$ less aggressive than $a$, $U(\theta, a) - U(\theta, a')$ is nondecreasing in $\theta$. Suppose $\pi$ puts no mass below the mode $\hat\theta$. Then some Bayes action $\delta_{\text{B}}$ is at least as aggressive as $\delta_{\text{MAP}}$.
+:::
+
+::: {.proof}
+Let $a_{\text{MAP}} = \delta_{\text{MAP}}$ and let $a'$ be less aggressive than $a_{\text{MAP}}$. By increasing differences, $U(\theta, a_{\text{MAP}}) - U(\theta, a') \geq U(\hat\theta, a_{\text{MAP}}) - U(\hat\theta, a')$ for every $\theta \geq \hat\theta$, and the right side is nonnegative because $a_{\text{MAP}}$ maximizes $U(\hat\theta, \cdot)$. Since $\pi$ has no mass below $\hat\theta$, $\mathbb{E}_\pi[U(\theta, a_{\text{MAP}}) - U(\theta, a')] \geq 0$. So $a_{\text{MAP}}$ is at least as good in expectation as every less aggressive action, and the maximum of the expected utility is attained at an action at least as aggressive as $a_{\text{MAP}}$.
+:::
+
+MAP evaluates utility at the mode; Bayes averages it over the posterior. When the advantage of aggressive treatment grows with severity and the posterior has mass above the mode and none below it, Bayes accepts upfront morbidity to hedge. The utilities of @sec-md-2026 have this structure for the most aggressive action: at $r = 0.02$ the advantage of prostatectomy with nodal dissection over each of the other four actions rises from the organ confined state to the lymph node state (over prostatectomy without dissection, from $-0.22$ to 8.6 QALYs). The tables there are nevertheless computed directly, not read off the proposition.
+
+::: {#prp-md-wedge}
+## Wedge lower bound
+
+Let $a_+$ be an aggressive action and $a_-$ a conservative one. Let $\theta_{\text{crit}}$ be a critical state, $\pi_{\text{tail}} = \pi(\theta \geq \theta_{\text{crit}})$, $\Delta U_{\text{tail}} = U(\theta_{\text{crit}}, a_+) - U(\theta_{\text{crit}}, a_-) > 0$, and $\Delta C = U(\hat\theta, a_-) - U(\hat\theta, a_+) > 0$ the certain morbidity cost at the modal state, a loss of utility (QALYs) and not money. Suppose the advantage $U(\theta, a_+) - U(\theta, a_-)$ is at least $\Delta U_{\text{tail}}$ at every state $\theta \geq \theta_{\text{crit}}$ and at least $-\Delta C$ at every state below it. Then
+
+$$
+\mathbb{E}_\pi[U(\theta, a_+) - U(\theta, a_-)] \;\geq\; \pi_{\text{tail}} \cdot \Delta U_{\text{tail}} - \Delta C.
+$$ {#eq-md-wedge}
+:::
+
+The two stated conditions are what makes the bound follow: the tail contributes at least $\pi_{\text{tail}}\Delta U_{\text{tail}}$ and the rest of the posterior costs at most $\Delta C$. The bound is informative when the utility advantage of $a_+$ concentrates at the tail, the typical structure in cancer staging, where the aggressive treatment is curative across a wide range of states while the conservative treatment is curative only at the mode. Whenever $\pi_{\text{tail}} \cdot \Delta U_{\text{tail}} > \Delta C$, the Bayes rule prefers $a_+$ to $a_-$ even when MAP recommends $a_-$.
+
+Two operational implications follow. Decision aids that present a single most likely outcome implement $\delta_{\text{MAP}}$; aids that present full posterior distributions over each action implement $\delta_{\text{B}}$. The two produce different recommendations whenever @eq-md-wedge bites, with the wedge increasing in prior tail mass and in how fast the advantage of aggressive treatment grows with severity. The wedge can be reduced either by sharpening the prior (more measurements) or by aligning the decision rule (better decision aids).
+
+@fig-md-boundary plots the decision boundary in the $(\pi_{\text{tail}}, \kappa)$ plane with $\kappa = \Delta U_{\text{tail}}/\Delta C$. The hyperbola $\kappa = 1/\pi_{\text{tail}}$ separates the region where the bound guarantees that Bayes prefers $a_+$ from the region where it does not. The bound is only sufficient, so below the hyperbola the rules may or may not agree. Patient A's prior tail mass is approximately $\pi_{\text{tail}} \approx 0.04$, the mass the 2004 Partin estimate puts on SVI and LNI together. From his own figures, a missed lymph node branch worth 8 to 12 QALYs and a morbidity cost $\Delta C$ of 0.05 to 0.10 QALY, $\kappa = 80$ to 240, so $\pi_{\text{tail}}\kappa$ exceeds 1 (it is 1.6 to 4.8) even with the lymph node tail alone (0.02). He is therefore above the hyperbola. The $\kappa$ of a patient is a statement of preferences, so the figure marks only the tail masses of the cases discussed here.
+
+```{r}
+#| label: fig-md-boundary
+#| fig-cap: "Where the Bayes and MAP rules diverge. Above the hyperbola $\\kappa = 1/\\pi_{\\text{tail}}$ the bound guarantees that the Bayes rule prefers $a_+$ to $a_-$; below it the bound does not guarantee divergence. Dotted lines mark the tail masses of Patient A (0.04), the 2026 low risk patient (0.02) and the intermediate risk patient (0.15)."
+#| fig-height: 3.8
+d <- data.frame(p = seq(0.005, 0.30, length.out = 300)); d$k <- 1 / d$p
+ggplot(d, aes(p, k)) + geom_ribbon(aes(ymin = k, ymax = 200), fill = "#cfe2f3") + geom_line(linewidth = 0.8) +
+  geom_vline(xintercept = c(0.02, 0.04, 0.15), linetype = 3) +
+  annotate("text", x = c(0.02, 0.04, 0.15) + 0.004, y = 8, hjust = 0, size = 3, label = c("2026 low risk", "Patient A", "intermediate")) +
+  annotate("text", x = 0.22, y = 130, label = "bound guarantees\nBayes prefers a+") + annotate("text", x = 0.12, y = 40, label = "bound silent") +
+  coord_cartesian(xlim = c(0, 0.3), ylim = c(0, 200), expand = FALSE) +
+  labs(x = expression(pi[tail]), y = expression(kappa == Delta * U[tail] / Delta * C)) + theme_minimal()
+```
+
+## What surgery tells you: information yield {#sec-md-info}
+
+Patient A's third observation, that radiation forecloses subsequent staging while surgery enables it, identifies a feature of the action space that standard cost utility analysis does not capture. Treatments differ not only in their direct utility but in the posterior they leave behind for subsequent decisions.
+
+For each action $a$, let $\psi_a$ denote the information channel induced by $a$: the sufficient statistic of pathological observations available after the action. The post action posterior is
+
+$$
+\pi_a(\theta \mid x, y) \propto p_a(y \mid \theta)\,\pi(\theta \mid x), \qquad y \sim \psi_a(\cdot \mid \theta).
+$$
+
+In a two stage decision problem the sequential value of $a$ is
+
+$$
+V(a) = \mathbb{E}_\theta[U(\theta, a)] + \beta \cdot \mathbb{E}_{y \sim \psi_a}\!\left[\, \max_{a' \in \mathcal{A}_2} \mathbb{E}_{\theta \mid y} U_2(\theta, a') \,\right],
+$$ {#eq-md-seqvalue}
+
+where $\mathcal{A}_2$ is the second stage action set, $U_2$ is the second stage utility, and $\beta = e^{-r}$ is the per period discount factor. The first term is the standard direct utility; the second is the option value of optimal future decisions made under the post action posterior $\pi_a$. Standard practice computes only the first term.
+
+::: {#def-md-yielding}
+## Posterior yielding and posterior absorbing actions
+
+An action $a$ is *posterior yielding* if $\mathbb{E}_{y \sim \psi_a}[H(\theta \mid x, y)] < H(\theta \mid x)$, where $H$ denotes Shannon entropy. An action is *posterior absorbing* if it strictly precludes subsequent actions whose information channel would otherwise have been informative.
+:::
+
+In prostate cancer the action set orders by information yield. Radical prostatectomy with extended pelvic lymph node dissection is maximally posterior yielding: the post action posterior is approximately a point mass on the true pathology. Prostatectomy without nodal dissection is partially yielding, resolving OC versus CP but not nodal status. Active surveillance under per protocol PSA, multiparametric magnetic resonance imaging (mpMRI) and biopsy is sequentially yielding, accumulating information over time. External beam radiation with androgen deprivation is posterior absorbing: the irradiated prostate cannot subsequently be staged. High intensity focused ultrasound (HIFU) and cryotherapy are partially absorbing in the ablated region.
+
+Standard practice compares actions only by $\mathbb{E}_\theta[U(\theta, a)]$, systematically undervaluing posterior yielding actions and overvaluing posterior absorbing ones. The correction term in @eq-md-seqvalue, the discounted expected utility of optimal future decisions under each post action posterior, is computable by dynamic programming once the planning horizon and updating protocol are specified. The tables of @sec-md-2026 report direct utility only: they do not compute the second stage value of @eq-md-seqvalue, so none of their rankings reflects information yield.
+
+::: {#prp-md-undervaluation}
+## Undervaluation of posterior yielding actions
+
+Let $a_y$ be posterior yielding with information channel $\psi_y$ and let $a_z$ be posterior absorbing, leaving the prior unchanged and a subset of $\mathcal{A}_2$ available. If the direct utilities are equal, $\mathbb{E}_\theta[U(\theta, a_y)] = \mathbb{E}_\theta[U(\theta, a_z)]$, then the sequential value satisfies
+
+$$
+V(a_y) - V(a_z) \geq \beta \cdot \Bigl\{\mathbb{E}_{y \sim \psi_y}\Bigl[\max_{a'} \mathbb{E}_{\theta \mid y} U_2(\theta, a')\Bigr] - \max_{a'} \mathbb{E}_\theta U_2(\theta, a')\Bigr\} \;\geq\; 0,
+$$
+
+and the term in braces is zero if and only if one second stage action is optimal under every post action posterior $\pi_y$, $y$ in the support of $\psi_y$.
+:::
+
+::: {.proof}
+The absorbing action leaves the prior unchanged and can only remove second stage actions, so its second stage value is at most $\max_{a'} \mathbb{E}_\theta U_2(\theta, a')$, which gives the displayed inequality. The inequality is Jensen's inequality applied to the convex function $\pi \mapsto \max_{a'} \mathbb{E}_\pi U_2(\cdot, a')$ on the simplex, since the posterior average $\mathbb{E}_y[\pi_y]$ equals the prior. For this piecewise linear function Jensen's inequality is an equality exactly when one action is optimal at every $\pi_y$, which gives the equality condition.
+:::
+
+The gain is large when the second stage utility differs substantially across states and $a'^*$ is a step function of the posterior. The proposition formalizes a folkloric clinical intuition, when in doubt, stage, and clarifies when staging is unnecessary: when no plausible pathological finding would change subsequent management.
+
+The information yield ordering refines the expected value of perfect information literature [@felli1998; @claxton1999]. Standard EVPI posits a hypothetical oracle resolving all uncertainty before any action, with
+
+$$
+\text{EVPI} = \mathbb{E}_\theta[\max_a U(\theta, a)] - \max_a \mathbb{E}_\theta[U(\theta, a)].
+$$
+
+Here the oracle is endogenous to the action space. Standard EVPI is the term in braces of @prp-md-undervaluation for a hypothetical channel that resolves $\theta$ exactly, with $\mathcal{A}_2 = \mathcal{A}$ and $U_2 = U$; the information yield ordering generalizes it by giving each treatment its own channel and direct utility, with EVPI as the upper bound when the maximally yielding action has zero cost (compare @parmigiani2009, Chapter 10). The framework also mirrors Bayesian adaptive trial design [@berry2010]: each interim look is a posterior yielding action with small direct cost and substantial option value. The patient level problem is structurally a single subject adaptive trial.
+
+## Quality adjusted life years and Patient A {#sec-md-qaly}
+
+Patient A's 21.3 QALY headline, the surgical cure branch at a 5% HRQL decrement, falling to 20.0 at 10%, was the output of a discounted calculation. The phase decomposed model below makes it explicit. Decompose the patient's expected post decision survival into $J$ phases, with phase $j$ characterized by HRQL weight $q_j \in [0, 1]$ and duration $\tau_j(\theta, a)$. Setting $T_j = \sum_{k \leq j} \tau_k$ and writing $r > 0$ for the discount rate,
+
+$$
+U(\theta, a) = \mathbb{E}\!\left[\sum_{j=1}^J q_j \cdot \frac{e^{-r T_{j-1}} - e^{-r T_j}}{r}\right].
+$$ {#eq-md-qaly}
+
+At $r = 0.02$, a QALY thirty years out is worth $e^{-0.6} \approx 0.55$ of one today; at $r = 0.05$, $e^{-1.5} \approx 0.22$. The decomposition separates the morbidity profile (the $q$'s) from the temporal profile (the $\tau$'s), permitting independent calibration of each from the literature, and exposes the tradeoff between early surgical morbidity and late metastatic loss.
+
+Patient A's calibration was a one phase version of @eq-md-qaly: a single $q$ over the full 30 year horizon. Collapsed this way the formula gives the values below, close to his back of envelope figures of 21.3 and 20.0.
+
+```{r}
+#| label: onephase
+source("code/03-helpers.R")
+round(c(q95 = dqaly(P(0.95, 30), 0.02), q90 = dqaly(P(0.90, 30), 0.02)), 1)
+```
+
+The phase resolved version supports richer comparisons across treatments. Its HRQL weights draw on published prostate cancer utility studies, a utility scale [@mdKrahn2003] and a meta-analysis [@mdBremner2007], and are given in @tbl-md-hrql.
+
+| Phase | HRQL $q$ | Driver |
+|---|---|---|
+| Recovery from radical prostatectomy | 0.85 to 0.90 | Incontinence, erectile dysfunction, fatigue |
+| Stable post RP, continent | 0.92 to 0.97 | Mild residual erectile dysfunction |
+| Stable post radiation | 0.88 to 0.93 | Bowel and urinary irritative symptoms |
+| Active surveillance | 0.95 to 0.98 | Anxiety, repeat biopsy morbidity |
+| Androgen deprivation therapy | 0.70 to 0.80 | Hot flashes, fatigue, sarcopenia, mood |
+| Chemotherapy (docetaxel) | 0.55 to 0.70 | Toxicity, neuropathy, marrow suppression |
+| Metastatic castration resistant | 0.45 to 0.65 | Pain, progression, polypharmacy |
+
+: Phase resolved health related quality of life weights for localized prostate cancer treatment. Phase durations vary with patient age, comorbidity, and disease state. {#tbl-md-hrql}
+
+Phase durations $\tau_j(\theta, a)$ are set by hand as mean trajectories for each (state, action) pair, standing in for a competing risks multi state model with states alive, biochemical recurrence, metastatic, dead of cancer and dead of other causes. The mean phase trajectories used for every (state, action) pair in this chapter are in `code/03-helpers.R`, which also contains the calibration of the hierarchical Beta hyperpriors and the certainty equivalent computation.
+
+### Discount rate sensitivity
+
+A health system using $r = 0.05$ systematically prefers earlier payoff, less aggressive treatments than an individual patient using $r = 0.02$. This is a second axis of doctor patient asymmetry, distinct from the MAP versus Bayes wedge of @sec-md-wedge and orthogonal to it: physician and patient may disagree on the optimal action even when they agree on the posterior.
+
+The discount rate choice is not arbitrary. The National Institute for Health and Care Excellence (NICE) in the United Kingdom requires $r = 0.035$ for both costs and benefits [@nice_methods_2022]; the Institute for Clinical and Economic Review (ICER) in the United States uses $r = 0.03$ [@icer2024referencecase]. Both are intermediate between Patient A's $r = 0.02$ and the rate $r = 0.05$ used in earlier cost effectiveness analyses, for example @mark1995gusto. Formally, let $a^*(r) = \arg\max_a \sum_k \pi_k U_r(\theta_k, a)$. Then $a^*(r)$ is in general non monotone in $r$, and patient and health system disagree exactly at the priors $\pi$ for which the action with the highest expected utility differs between the two discount rates.
+
+@tbl-md-rates examines this numerically for the intermediate risk patient of @sec-md-2026 (Gleason 7, clinical stage T2a, PSA 8.0, Partin estimates $(0.45, 0.40, 0.07, 0.08)$). The Bayes action is open radical prostatectomy with extended nodal dissection (RP+) at every rate from patient to health system, so the disagreement at this prior is not driven by action differences. What changes with $r$ is the magnitude of the advantage over the MAP action, active surveillance: it shrinks as $r$ rises, because the losses that surgery avoids in the SVI and LNI states occur late in the planning horizon and are discounted more heavily. A health system reviewer using $r = 0.05$ sees a smaller benefit to morbidity ratio for the same Bayes action than the patient using $r = 0.02$, even when both agree on the optimal action.
+
+```{r}
+#| label: tbl-md-rates
+#| tbl-cap: "Bayes action, MAP action and the wedge (expected QALY advantage of the Bayes action over the MAP action) for the intermediate risk patient at four discount rates."
+rs <- c(0.02, 0.03, 0.035, 0.05)
+o <- lapply(rs, function(r) bayes_map(PI_MID, r))
+kable(data.frame(r = rs, Bayes = nm[sapply(o, `[[`, "bayes")], MAP = nm[sapply(o, `[[`, "map")], wedge = round(sapply(o, `[[`, "wedge"), 2)))
+```
+
+```{r}
+#| label: fig-md-rsens
+#| fig-cap: "Discount rate sensitivity for the intermediate risk patient. Panel (a): posterior expected discounted QALYs by action as the discount rate $r$ varies. Panel (b): the QALY advantage of the Bayes action (RP+) over each alternative. Vertical dashed lines mark the patient rate 0.02 and the typical health system rate 0.05."
+#| fig-height: 3.6
+rg <- seq(0.005, 0.10, length.out = 60)
+d <- do.call(rbind, lapply(rg, function(r) { e <- eu(PI_MID, r); data.frame(r = r, action = nm[ACTIONS], eu = e, adv = e["RPp"] - e) }))
+g <- list(geom_vline(xintercept = c(0.02, 0.05), linetype = 2), theme_minimal(), labs(x = "discount rate r", colour = NULL, linetype = NULL))
+p1 <- ggplot(d, aes(r, eu, colour = action, linetype = action)) + geom_line() + g + labs(y = "expected QALYs", title = "(a)")
+p2 <- ggplot(subset(d, action != "RP+"), aes(r, adv, colour = action, linetype = action)) + geom_line() + g + labs(y = "advantage of RP+", title = "(b)")
+p1 + p2 + plot_layout(guides = "collect")
+```
+
+## From 2004 to 2026 {#sec-md-2026}
+
+Suppose Patient A walked into a urology clinic today. Three changes since 2004 matter most: the shift toward active surveillance for low risk disease; PSMA PET imaging for non invasive nodal staging; and the compression of the open versus robot margin gap at high volume centers.
+
+The Partin nomogram [@mdEifler2013] gives point estimates $\hat\pi = (\hat\pi_{\text{OC}}, \hat\pi_{\text{CP}}, \hat\pi_{\text{SVI}}, \hat\pi_{\text{LNI}}) \approx (0.78, 0.20, 0.01, 0.01)$ for the four states. Reported calibration accuracy within $\varepsilon = 0.10$ is approximately $c = (0.85, 0.75)$ for the two moderate prevalence states OC and CP; the accuracy interval is non informative for the low prevalence states (the boundary cases of @sec-md-priors), and those are anchored instead to a decision threshold of 5% for nodal dissection, an illustrative value. Solving the calibration conditions gives the hierarchical Beta hyperpriors of @tbl-md-hyper.
+
+```{r}
+#| label: tbl-md-hyper
+#| tbl-cap: "Calibrated hierarchical Beta hyperpriors for the Partin disease states. OC and CP are calibrated to the reported accuracy interval ($\\varepsilon = 0.10$, probabilities 0.85 and 0.75); SVI and LNI are anchored so that the 97.5th percentile is the illustrative threshold 0.05."
+h <- hyper_low(); ci <- t(sapply(h, function(p) qbeta(c(0.025, 0.975), p[1], p[2])))
+kable(data.frame(State = names(h), pihat = PI_LOW, alpha = round(sapply(h, `[`, 1), 3), beta = round(sapply(h, `[`, 2), 2),
+                 lower = sprintf("%.5f", ci[, 1]), upper = sprintf("%.3f", ci[, 2])), row.names = FALSE,
+      col.names = c("State", "Point estimate", "shape 1", "shape 2", "95% lower", "95% upper"))
+```
+
+The hierarchical prior for $\pi_{\text{LNI}}$ has a 95% credible interval from 0.00001 to 0.050, the upper end sitting at the illustrative 5% threshold by construction: wide compared to the point estimate of 0.01. This tail uncertainty leaves expected utility unchanged, because expected utility depends only on the point estimates; it changes the certainty equivalent ranking of @tbl-md-results.
+
+Five actions are considered: active surveillance (AS); radical prostatectomy with extended pelvic lymph node dissection (RP+); radical prostatectomy without nodal dissection (RP-); external beam radiation with short course androgen deprivation (EBRT); and HIFU focal therapy. The information channels $\psi_a$ are described qualitatively as follows, and the calculations below do not use them. RP+ yields an approximately point mass post action posterior on $\theta$. RP- yields a point mass on the OC and CP partition but leaves $\pi_{\text{SVI}}$ and $\pi_{\text{LNI}}$ updated only by the surgical specimen of the prostate proper. AS updates the posterior sequentially via per protocol mpMRI (likelihood ratio approximately $\text{LR}^+ = 6$, $\text{LR}^- = 0.2$ for clinically significant disease), repeat biopsy at year 1 and every 3 years thereafter, and PSA kinetics. EBRT and HIFU are posterior absorbing in the irradiated and ablated regions, respectively.
+
+A material modern modification to the original setup is the availability of pre treatment PSMA PET/CT for nodal staging in high risk and some intermediate risk patients [@mdHofman2020; @mdEAU2025]. For the present low risk patient the guideline advises against additional staging imaging [@mdEAU2025], so PSMA PET is included only as an exploratory action. Likelihood ratios for PSMA PET nodal staging, from the per patient sensitivity of 0.77 and specificity of 0.97 in a meta-analysis summarized by @mdEAU2025, are $\text{LR}^+ \approx 26$ and $\text{LR}^- \approx 0.24$. For a patient with prior $\pi_{\text{LNI}} = 0.01$, the posterior after each result follows from Bayes' rule on the odds scale.
+
+```{r}
+#| label: psma
+o <- 0.01 / 0.99 * c(positive = 0.77 / 0.03, negative = 0.23 / 0.97)
+round(o / (1 + o), 3)
+```
+
+A positive scan moves $\pi_{\text{LNI}}$ to about 0.21 and a negative scan to about 0.002.
+
+Phase resolved QALY utilities use the parameters of @tbl-md-hrql and the stage conditional phase durations of `code/03-helpers.R`. The discount rate is $r = 0.02$ for the patient and $r = 0.05$ for the physician and health system reference. The patient's planning horizon is 30 years. Because the hierarchical Beta hyperprior preserves the posterior mean by construction, the plug in expected utility and the hierarchical posterior mean coincide at the first moment. The hierarchical prior matters through higher moments, which are summarized by the certainty equivalent $\text{CE}_\alpha(U) = \mathbb{E}[U] - (\alpha/2)\,\text{Var}_\pi(U)$ at two levels of the coefficient $\alpha$. The variance is the variance, over draws of the state probabilities from the hyperprior (renormalized to sum to one), of the expected utility $\sum_k \pi_k U(\theta_k, a)$. The penalty is therefore on the spread of expected utility across plausible probability vectors: it expresses aversion to uncertainty about the state probabilities (ambiguity aversion in the smooth sense), not risk over outcomes, and it does not change the plug in expected utility. @tbl-md-results gives the results; the certainty equivalents are Monte Carlo values from 100,000 draws.
+
+```{r}
+#| label: tbl-md-results
+#| tbl-cap: "Posterior expected discounted QALYs by action for the 55 year old low risk patient (30 years, $r = 0.02$). The certainty equivalent columns penalize actions whose expected utility varies more across draws of the state probabilities from the hierarchical Beta hyperprior; a higher $\\alpha$ is a patient more averse to that uncertainty."
+set.seed(42)
+tab <- data.frame(Action = nm, plugin = eu(PI_LOW, 0.02), CE2 = ce(h, 0.02, 2), CE10 = ce(h, 0.02, 10))
+kable(tab, digits = 2, row.names = FALSE, col.names = c("Action", "E[U] (plug in)", "CE (alpha = 2)", "CE (alpha = 10)"))
+```
+
+Three points stand out. First, the Bayes action under expected utility is active surveillance, consistent with current guidelines [@mdSchaeffer2024; @mdEAU2025]. Second, the certainty equivalent ranking flips as $\alpha$ rises: AS leads RP+ by 0.06 QALYs at $\alpha = 2$, and RP+ leads AS by 0.16 QALYs at $\alpha = 10$. AS does far worse than RP+ in the tail states, and the hyperprior puts non negligible mass on them, so the expected utility of AS varies more across draws of the state probabilities. A patient with a sufficiently strong aversion to that uncertainty, such as Patient A himself, whose correspondence emphasized his "HUGE premium on relative certainty", would at $\alpha$ above about 4 rationally choose RP+ over AS by this criterion. Third, EBRT is dominated under every criterion, while HIFU ranks fourth in every column, close to the surgical actions under expected utility; the model values actions by direct utility only, so the position of HIFU reflects its phase trajectories rather than its partial information absorption.
+
+To illustrate the wedge in a higher risk regime, recompute the analysis for a patient with Gleason 7 ($3{+}4$), clinical stage T2a, PSA 8.0 ng/mL. Partin point estimates are now $\hat\pi = (0.45, 0.40, 0.07, 0.08)$. The MAP action, obtained by maximizing utility at the modal state OC, is active surveillance, since at the OC modal state AS dominates surgery on direct QALYs. The Bayes action under the full posterior is RP+, because the 0.40 probability on capsular penetration and the 0.15 tail mass on $\{$SVI, LNI$\}$ shift the expected utility toward the more aggressive action. The expected utility wedge between MAP recommended AS and Bayes recommended RP+ is 1.25 QALYs at $r = 0.02$ and 0.76 QALYs at $r = 0.05$ (@tbl-md-rates), illustrating the discount rate dependence of @sec-md-qaly. At $r = 0.02$ the lymph node state contributes 0.78 QALYs of the wedge, the seminal vesicle state 0.46 and capsular penetration 0.22, while the modal organ confined state contributes $-0.22$, the morbidity cost of surgery: the wedge comes from the tail, as @prp-md-wedge describes.
+
+Patient A's 2004 decision was, in this framework, a case where the posterior mass above the modal state pushed the Bayes action to RP+; given the 2004 action set he chose well. The same patient in 2026 faces a richer action set and a tighter prior. Active surveillance is now the standard of care for low risk Gleason 6 disease [@mdEAU2025], with prostate cancer specific mortality of 0.5 to 3% at 10 to 15 years [@mdKlotz2020]; PSMA PET imaging adds a non invasive measurement of nodal status, although it misses small nodal metastases that extended nodal dissection finds [@mdEAU2025]; and the robotic margin gap has compressed at high volume centers. The Bayes action is now active surveillance with escalation on biopsy progression, imaging progression prompting a repeat biopsy rather than treatment [@mdEAU2025]. The three structural points from the correspondence survive every one of these advances. If anything, the proliferation of high information non invasive measurements sharpens the doctor patient asymmetry, because each measurement creates a richer posterior that supports genuinely different optimal actions for different utility functions.
+
+The framework can also be applied to the choice Patient A explicitly rejected: laparoscopic prostatectomy without nodal dissection (RP-) by the less experienced surgeon $S_2$. With the 2004 Partin estimate, the plug in expected utility is as follows.
+
+```{r}
+#| label: counterfactual
+round(eu(PI_2004, 0.02)[c("RPp", "RPm")], 2)
+```
+
+RP+ leads by 0.23 QALY. Patient A's own arithmetic gave roughly 0.2 QALY, the expected loss from missed nodal disease before morbidity (a 2% chance times a loss of 8 to 12 QALYs); net of his dissection morbidity cost of 0.05 to 0.10 QALY it is 0.06 to 0.19. The population average simulation agrees on the nodal loss: in the lymph node involvement state its RP+ trajectory yields 8.6 QALYs more than its RP- trajectory (15.85 against 7.25), inside his range. The model's net advantage of 0.23 QALY is larger than his net figure, for identifiable reasons. Weighted by the state probabilities, the model's RP+ advantage of 0.23 QALY is made of the lymph node state (+0.17), the seminal vesicle state (+0.11), which his arithmetic leaves out, the capsular penetration state (+0.08), and the organ confined state (-0.13), where RP+ carries morbidity cost and no offsetting benefit. The simulation also omits the surgeon experience differential that Patient A took from the published literature (a positive margin rate of roughly 5% for $S_1$ against 15% for $S_2$ over 10 years). His choice was Bayes optimal under his utility function, and the population average simulation agrees.
+
+The Grove case is illuminated by the same framework. Grove's utility function placed an unusually large $q$ decrement on the surgical recovery and stable post RP phases ($q \approx 0.80$ rather than the population averages 0.87 and 0.95).
+
+```{r}
+#| label: grove
+traj0 <- traj
+for (a in c("RPp", "RPm")) for (s in STATES) traj[[a]][[s]]$q[1:2] <- pmin(traj[[a]][[s]]$q[1:2], 0.80)
+round(eu(PI_2004, 0.02)[c("RPp", "RPm", "EBRT")], 2); traj <- traj0
+```
+
+With the first two phases of each prostatectomy set to 0.80, radiation has the highest direct expected utility of the three treatments offered (19.93, against 18.05 for RP+ and 17.75 for RP-), but not of the 2004 action set: watchful waiting, which the model values as active surveillance, gives 20.97. The model values actions by direct utility only. It therefore shows that lowering the prostatectomy quality weights makes radiation the best of the three offered treatments, which is consistent with Grove's choice but does not establish it as the Bayes action over all four. Patient A's surgical choice is the plug in maximum under the population utilities, by 0.22 QALY over watchful waiting and 0.23 QALY over RP-.
+
+## Limitations and connections
+
+Six limitations are worth flagging. First, the hierarchical Beta treats the nomogram's reported accuracy as known, when it too is estimated from finite training data; a hyperprior on $c_k$ would address this at modest computational cost for low dimensional problems. Second, the information yield formulation is a two stage approximation; a fully sequential treatment would model the patient's lifetime as a partially observable Markov decision process (POMDP), with substantial computational implications. Third, the QALY framework itself is contested: it does not handle equity weighted or capability based welfare measures naturally, and the discount rate asymmetry of @sec-md-qaly raises normative questions about whose discount rate should govern treatment selection in a publicly financed health system.
+
+Fourth, the HRQL weights in @tbl-md-hrql are point estimates drawn from published utility studies, each the centroid of a distribution with non trivial variance; a hyperprior on the $q_j$'s would propagate utility uncertainty alongside disease state uncertainty. Fifth, expected utility is not the only patient decision criterion: empirical evidence points to loss aversion, regret minimization and ambiguity aversion, all of which admit extensions via robust Bayesian decision theory [@mdBerger1994]. Sixth, clinical decision making is a patient physician negotiation under shared and private information; a game theoretic refinement is a natural next step.
+
+The contemporary shift toward active surveillance for low risk prostate cancer [@mdKlotz2020] is, in this framework, a recognition that for sufficiently indolent disease the prior tail mass is too small to justify surgery's certain morbidity. As genomic classifiers (Decipher, Prolaris, Oncotype DX) and PSMA PET refine the prior, the active surveillance fraction will continue to grow, formally, as prior precision rises and tail mass falls. The information yield ordering suggests an analog at the trial level: designs that yield richer interim posteriors (the adaptive platform tradition, @berry2010) should be preferred over fixed arm designs even at somewhat higher direct cost.
+
+Beyond prostate cancer, the framework extends to any site with a calibrated nomogram and a phase decomposable QALY model. Nomograms and risk calculators for other cancers admit the hierarchical Beta calibration of @sec-md-priors. The information yield distinction is most material where curative options include both surgical and radiation modalities, which describes most solid tumors. The largest wedges are expected in cancers with right skewed prior distributions over disease state and advantages of aggressive treatment that grow with severity, a configuration structurally typical in oncology.
+
+The two patients at the center of the chapter made their decisions thirty and twenty years ago with back of envelope calculations, published nomograms, and unusually clear senses of their own preferences. They chose differently, Grove for brachytherapy, Patient A for surgery, and each choice is consistent with that patient's own utility function. The calculations are sharper today and the priors are tighter, but the structure of the problem they confronted is unchanged.
+
+## Consequences for prescribing
+
+A rule that acts on the most likely disease state and a rule that acts on the whole posterior can disagree. The wedge grows with tail mass and with how fast the advantage of aggressive treatment grows with severity, so a decision aid that reports only the most likely state is least informative for a patient whose posterior has a heavy upper tail.
+
+::: {.callout-tip title="Key points"}
+- A published nomogram probability is an estimate with stated accuracy, not a known quantity. A Beta prior matched to the calibration statement carries that uncertainty into the decision, and for low prevalence states it is anchored to a clinical decision threshold, with the quantile reported as a sensitivity.
+- A physician who reasons from the modal disease state implements the MAP rule, and a patient who reasons from the whole posterior implements the Bayes rule. When the advantage of aggressive treatment grows with severity and the posterior puts no mass below its mode, some Bayes action is at least as aggressive as the MAP action, and a sufficient condition for divergence is a closed form bound in the tail mass and the cost ratio.
+- Treatments differ in the information they leave behind. Posterior yielding actions such as surgery with nodal dissection are undervalued by direct utility alone, and posterior absorbing actions such as radiation are overvalued. EVPI is the option value of a channel that resolves the disease state exactly.
+- Patient A chose surgery and Grove chose brachytherapy, each consistent with a different weighting of surgical morbidity. Discount rates add a second axis of disagreement: the Bayes action at the intermediate risk prior is the same at every rate from 0.02 to 0.05, but the size of its advantage shrinks as the rate rises.
+- Decision aids that print a single most likely outcome implement the MAP rule and can disagree with the Bayes action when the posterior is right skewed.
+:::

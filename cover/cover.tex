@@ -1,0 +1,76 @@
+%% Full-wrap KDP paperback cover, 7 x 10 in trim, in the authors' draft design (cover-draft.pdf: crimson, Van Gogh's Dr Felix Rey).
+%% Spine = pages x 0.002252 in (white paper); full width = 2 x 0.125 + 2 x 7 + spine; height 10.25 in.
+%% Build with xelatex, twice:  xelatex "\def\InteriorPages{N}\input{cover}"
+%% Painting: Vincent van Gogh, Portrait of Doctor Felix Rey (1889), public domain; rey-band.jpg is a 2800 x 1995 px crop of the
+%% Wikimedia Commons scan "Vincent van Gogh - Portrait of Doctor Felix Rey (F500).jpg" (8279 x 10004 px).
+\documentclass{article}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\newfontfamily\sansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\ifdefined\InteriorPages\else\def\InteriorPages{400}\fi
+\def\pages{\InteriorPages}
+\def\bleed{0.125}
+\def\trimw{7}
+\def\trimh{10}
+\pgfmathsetmacro{\spine}{\pages*0.002252}
+\pgfmathsetmacro{\fullw}{2*\bleed+2*\trimw+\spine}
+\pgfmathsetmacro{\fullh}{2*\bleed+\trimh}
+\pgfmathsetmacro{\spineL}{\bleed+\trimw}
+\pgfmathsetmacro{\spineR}{\spineL+\spine}
+\pgfmathsetmacro{\spineC}{\spineL+\spine/2}
+\pgfmathsetmacro{\frontw}{\fullw-\spineR}
+\pgfmathsetmacro{\frontC}{\spineR+(\frontw-\bleed)/2}
+\pgfmathsetmacro{\bandw}{6.1}
+\pgfmathsetmacro{\bandh}{\bandw*1995/2800}
+\pgfmathsetmacro{\bandx}{\frontC-\bandw/2}
+\pgfmathsetmacro{\footh}{2.05}
+\pgfmathsetmacro{\SpineFont}{min(17,(\spine-0.15)*72*0.75)}
+\pgfmathsetmacro{\SpineAuth}{min(12,\SpineFont*0.8)}
+\usepackage[paperwidth=\fullw in,paperheight=\fullh in,margin=0in]{geometry}
+\pagestyle{empty}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\definecolor{crimson}{HTML}{B11E2E}
+\definecolor{wine}{HTML}{7A1220}
+\definecolor{darkwine}{HTML}{5A0C17}
+\definecolor{gold}{HTML}{F2C14E}
+\definecolor{cream}{HTML}{FFF6E8}
+\begin{document}
+\noindent
+\begin{tikzpicture}[x=1in,y=1in,remember picture,overlay,shift={(current page.south west)}]
+\fill[crimson] (0,0) rectangle (\fullw,\fullh);
+\shade[top color=wine,bottom color=darkwine] (\spineL,0) rectangle (\spineR,\fullh);
+% ---------------- front ----------------
+\shade[top color=wine,bottom color=darkwine] (\spineR,0) rectangle (\fullw,\footh);
+\node[anchor=north,text=white,align=center,font=\sansfont\bfseries\fontsize{36}{43}\selectfont,inner sep=0] at (\frontC,9.55)
+  {Bayesian\\Personalized Medicine};
+\node[anchor=north,text=white,font=\sansfont\fontsize{15}{18}\selectfont,inner sep=0] at (\frontC,7.75)
+  {Utility, Value and Decision};
+\node[anchor=south west,inner sep=0] at (\bandx,\footh+0.35) {\includegraphics[width=\bandw in,height=\bandh in]{rey-band.jpg}};
+\node[anchor=center,text=white,font=\sansfont\bfseries\fontsize{19}{25}\selectfont,align=center,inner sep=0] at (\frontC,\footh/2+0.05)
+  {Alexandra Sokolova \;\textbullet\; Vadim Sokolov\\Nicholas G.\ Polson};
+% ---------------- spine ----------------
+\ifnum\pages>79
+\node[rotate=-90,text=white,font=\sansfont\bfseries\fontsize{\SpineFont}{\SpineFont}\selectfont] at (\spineC,7.05)
+  {Bayesian Personalized Medicine};
+\node[rotate=-90,text=white,font=\sansfont\bfseries\fontsize{\SpineAuth}{\SpineAuth}\selectfont] at (\spineC,2.1)
+  {Sokolova \;\textbullet\; Sokolov \;\textbullet\; Polson};
+\fi
+% ---------------- back ----------------
+\node[anchor=north,text=cream,font=\itshape\fontsize{16}{20}\selectfont,inner sep=0] at (\bleed+\trimw/2,9.6)
+  {Medicine is a decision, one patient at a time.};
+\draw[gold,line width=0.6pt] (\bleed+\trimw/2-1.6,9.18) -- (\bleed+\trimw/2+1.6,9.18);
+\node[anchor=north west,text=cream,font=\fontsize{11}{14.6}\selectfont,align=justify,text width=5.6in,inner sep=0] at (0.825,8.95) {%
+\setlength{\parskip}{0.6em}%
+A trial reports an average effect. A patient needs a decision. Between the two lies a calculation that is rarely written down: what the evidence implies for this patient's risk, how uncertain that implication is, and whether the expected benefit outweighs the expected harm, burden and cost, judged by the patient's own utilities.\par
+This book makes that calculation the center of medicine. It sets out expected utility and quality adjusted life years, and follows a real case of prostate cancer in which a patient's own calculation departed from his physicians' advice, to show why the modal doctor and the Bayesian patient can rationally disagree. It carries a nomogram's stated calibration into the decision, derives when to schedule screening examinations, estimates causal and heterogeneous treatment effects, and estimates prevalence and test accuracy without a gold standard.\par
+For health systems and sponsors it prices a drug development program, computes the value of perfect and sample information, and argues that regulators should register the sponsor's prior rather than restrict its analysis. Short R code accompanies the text.\par
+For clinicians, statisticians, health economists, payers and students. A companion to \emph{Bayesian Clinical Trials}.\par};
+% bios bottom left; KDP barcode (2 x 1.2 in) bottom right of the back is kept clear
+\node[anchor=north west,text=cream,font=\fontsize{9}{11.6}\selectfont,align=left,text width=3.7in,inner sep=0] at (0.825,2.25) {%
+{\sansfont\bfseries\color{white}Alexandra Sokolova} is at Oregon Health and Science University. {\sansfont\bfseries\color{white}Vadim Sokolov} is at George Mason University, working on Bayesian methods and machine learning. {\sansfont\bfseries\color{white}Nicholas G.\ Polson} is the Robert Law Jr.\ Professor of Econometrics and Statistics at the Booth School of Business, University of Chicago.\par\smallskip
+{\color{gold}\itshape\fontsize{8.4}{10.4}\selectfont Cover: Vincent van Gogh, \emph{Portrait of Doctor F\'elix Rey}, 1889. Rey was the young doctor who treated Van Gogh at the hospital in Arles.}};
+\end{tikzpicture}
+\end{document}

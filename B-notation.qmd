@@ -1,0 +1,29 @@
+# Notation {#sec-notation}
+
+A symbol may carry a local meaning in one chapter if that chapter defines it. The table gives the book-wide meanings.
+
+| Symbol | Meaning |
+|---|---|
+| $\theta$ | unknown parameter: the treatment effect (@sec-cases, @sec-program, @sec-mechanisms), incremental net benefit (@sec-voi), disease state (@sec-modal-doctor) or the full model parameter (@sec-causal, @sec-causal-decisions) |
+| $\tau(x)$ | conditional average treatment effect in the causal chapters; $\tau$ is also the between unit SD in hierarchical models, where defined locally |
+| $a$, $\mathcal{A}$ | action, action set |
+| $U(\theta,a)$ | utility, usually discounted QALYs |
+| $\alpha$ | risk aversion coefficient (@sec-utility); coefficient of aversion to uncertainty about the state probabilities (@sec-modal-doctor); false approval rate $1/E^\star$ (@sec-mechanisms) |
+| $r$, $\beta$ | discount rate, per period discount factor $\beta = e^{-r}$ |
+| $\pi$, $\pi_n$ | prior and posterior of $\theta$ (@sec-causal-decisions); elsewhere a probability defined locally |
+| $d$ | treatment rule or policy |
+| $\kappa$ | wedge ratio $\Delta U_{\text{tail}}/\Delta C$, with $\Delta C$ the morbidity cost at the modal state, a utility (@sec-modal-doctor) |
+| $\psi_a$ | information channel of action $a$ (@sec-modal-doctor); in @sec-heterogeneity $\psi$ is the target estimand |
+| $n$ | sample size |
+| $N$ | population treated after the trial (@sec-voi, @sec-mechanisms) |
+| $J$ | number of sponsors (@sec-mechanisms) |
+| $I_n$ | Fisher information after $n$ observations, $n/\sigma^2$ for a normal mean |
+| $L_n$ | Ockham penalty $\log(1+I_n\tau^2)$, with $\tau^2$ the prior variance of the effect |
+| $\lambda$ | willingness to pay per QALY |
+| $\Delta E$, $\Delta C$ | incremental QALYs, incremental cost |
+| $\mathrm{NMB}$ | net monetary benefit $\lambda\,\Delta E - \Delta C$ |
+| $\bar Q(a,x)$ | outcome regression $\mathbb{E}[Y\mid A=a, X=x]$ (@sec-heterogeneity) |
+| $E$ | e value (@sec-mechanisms) |
+| $E^\star$ | approval threshold on the e value (@sec-mechanisms) |
+
+: Symbols used across the chapters. {#tbl-notation}

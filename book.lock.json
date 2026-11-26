@@ -1,0 +1,226 @@
+{
+ "edition": "1",
+ "pdf": {
+  "bytes": 1949839,
+  "file": "pdf/bayesian_personalized_medicine.pdf",
+  "pages": 164,
+  "parts": [
+   {
+    "first_page": "i",
+    "key": "",
+    "last_page": "4",
+    "pages": 12,
+    "title": "Front matter"
+   },
+   {
+    "first_page": "7",
+    "key": "1",
+    "last_page": "14",
+    "pages": 8,
+    "title": "Chapter 1. Decision Theory for Trials"
+   },
+   {
+    "first_page": "15",
+    "key": "2",
+    "last_page": "20",
+    "pages": 6,
+    "title": "Chapter 2. Utility, Quality Adjusted Life and Patient Preferences"
+   },
+   {
+    "first_page": "21",
+    "key": "3",
+    "last_page": "36",
+    "pages": 16,
+    "title": "Chapter 3. Modal Doctor, Bayesian Patient"
+   },
+   {
+    "first_page": "37",
+    "key": "4",
+    "last_page": "44",
+    "pages": 8,
+    "title": "Chapter 4. The Timing of Treatment"
+   },
+   {
+    "first_page": "45",
+    "key": "5",
+    "last_page": "62",
+    "pages": 18,
+    "title": "Chapter 5. Causal Effects: Models, Accounting and Randomization"
+   },
+   {
+    "first_page": "63",
+    "key": "6",
+    "last_page": "72",
+    "pages": 10,
+    "title": "Chapter 6. Heterogeneity and Individualized Treatment Rules"
+   },
+   {
+    "first_page": "73",
+    "key": "7",
+    "last_page": "86",
+    "pages": 14,
+    "title": "Chapter 7. Causal Decisions"
+   },
+   {
+    "first_page": "87",
+    "key": "8",
+    "last_page": "92",
+    "pages": 6,
+    "title": "Chapter 8. Worked Personalized Decisions"
+   },
+   {
+    "first_page": "93",
+    "key": "9",
+    "last_page": "104",
+    "pages": 12,
+    "title": "Chapter 9. Diagnosis and Test Accuracy"
+   },
+   {
+    "first_page": "107",
+    "key": "10",
+    "last_page": "112",
+    "pages": 6,
+    "title": "Chapter 10. The Economics of a Development Program"
+   },
+   {
+    "first_page": "113",
+    "key": "11",
+    "last_page": "120",
+    "pages": 8,
+    "title": "Chapter 11. The Value of Information"
+   },
+   {
+    "first_page": "121",
+    "key": "12",
+    "last_page": "134",
+    "pages": 14,
+    "title": "Chapter 12. Regulatory Mechanisms and Strategic Experimentation"
+   },
+   {
+    "first_page": "135",
+    "key": "13",
+    "last_page": "138",
+    "pages": 4,
+    "title": "Chapter 13. Implications for the Biotech Industry"
+   },
+   {
+    "first_page": "139",
+    "key": "14",
+    "last_page": "142",
+    "pages": 4,
+    "title": "Chapter 14. Computation and AI Agents"
+   },
+   {
+    "first_page": "143",
+    "key": "",
+    "last_page": "150",
+    "pages": 8,
+    "title": "References"
+   },
+   {
+    "first_page": "151",
+    "key": "A",
+    "last_page": "154",
+    "pages": 4,
+    "title": "Appendix A. Distributions and Conjugate Updates"
+   },
+   {
+    "first_page": "155",
+    "key": "B",
+    "last_page": "156",
+    "pages": 2,
+    "title": "Appendix B. Notation"
+   }
+  ],
+  "sha256": "e66f85d44825754f65fd91814825fa8be14a01432d4bb45bf9303c7659078059"
+ },
+ "results": {
+  "enforcement_substitutes_for_restriction": {
+   "environment": "prp",
+   "file": "11-mechanisms.qmd",
+   "fingerprint": "f33924ae2cca",
+   "label": "prp-audit",
+   "number": "12.1",
+   "page": "122",
+   "printed": "Proposition 12.1",
+   "verified_fingerprint": "f33924ae2cca",
+   "verified_on": "2026-11-25"
+  },
+  "exchangeable_models_are_coherent": {
+   "environment": "prp",
+   "file": "04a-causal.qmd",
+   "fingerprint": "377e683b42fb",
+   "label": "prp-exchangeable",
+   "number": "5.1",
+   "page": "45",
+   "printed": "Proposition 5.1",
+   "verified_fingerprint": "377e683b42fb",
+   "verified_on": "2026-11-25"
+  },
+  "phase2_specificity_cost_per_approval": {
+   "environment": "prp",
+   "file": "12-biotech.qmd",
+   "fingerprint": "a63e50318a56",
+   "label": "prp-specificity",
+   "number": "13.1",
+   "page": "135",
+   "printed": "Proposition 13.1",
+   "verified_fingerprint": "a63e50318a56",
+   "verified_on": "2026-11-25"
+  },
+  "regret_of_the_bayes_policy": {
+   "environment": "prp",
+   "file": "05a-causal-decisions.qmd",
+   "fingerprint": "daf181c579fa",
+   "label": "prp-regret",
+   "number": "7.1",
+   "page": "80",
+   "printed": "Proposition 7.1",
+   "verified_fingerprint": "daf181c579fa",
+   "verified_on": "2026-11-25"
+  },
+  "severity_monotone_divergence": {
+   "environment": "prp",
+   "file": "03-modal-doctor.qmd",
+   "fingerprint": "0e9d945ee366",
+   "label": "prp-md-divergence",
+   "number": "3.1",
+   "page": "26",
+   "printed": "Proposition 3.1",
+   "verified_fingerprint": "0e9d945ee366",
+   "verified_on": "2026-11-25"
+  },
+  "undervaluation_of_posterior_yielding_actions": {
+   "environment": "prp",
+   "file": "03-modal-doctor.qmd",
+   "fingerprint": "2026e20d294c",
+   "label": "prp-md-undervaluation",
+   "number": "3.3",
+   "page": "28",
+   "printed": "Proposition 3.3",
+   "verified_fingerprint": "2026e20d294c",
+   "verified_on": "2026-11-25"
+  },
+  "wedge_lower_bound": {
+   "environment": "prp",
+   "file": "03-modal-doctor.qmd",
+   "fingerprint": "b771e2ec3d34",
+   "label": "prp-md-wedge",
+   "number": "3.2",
+   "page": "26",
+   "printed": "Proposition 3.2",
+   "verified_fingerprint": "b771e2ec3d34",
+   "verified_on": "2026-11-25"
+  }
+ },
+ "updated": "2026-11-26",
+ "zenodo": {
+  "draft": {
+   "doi": "10.5281/zenodo.24562216",
+   "html": "https://zenodo.org/deposit/24562216",
+   "id": 24562216,
+   "reserved_on": "2026-11-26",
+   "version": "1.0.0"
+  }
+ }
+}

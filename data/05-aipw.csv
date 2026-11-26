@@ -1,0 +1,8 @@
+"estimator","mean","sd","bias"
+"naive",1.945,0.099,0.945
+"plugin_wrong_outcome",1.771,0.1,0.771
+"ipw_right_propensity",1.098,0.14,0.098
+"aipw_wrong_outcome_right_propensity",1.078,0.117,0.078
+"aipw_right_outcome_wrong_propensity",0.995,0.067,-0.005
+"aipw_both_wrong",1.891,0.115,0.891
+"tmle_wrong_outcome_right_propensity",1.009,0.078,0.009
