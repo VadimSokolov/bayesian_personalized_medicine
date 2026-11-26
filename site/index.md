@@ -2,7 +2,7 @@
 
 By Alexandra Sokolova, [Vadim Sokolov](https://orcid.org/0000-0002-6618-2965) and Nicholas G. Polson.
 
-[![PDF](https://vsokolov.org/books/icon-pdf.svg)](https://github.com/VadimSokolov/bayesian_personalized_medicine/releases/download/v1.0.0/bayesian_personalized_medicine.pdf "PDF") [![Online edition](https://vsokolov.org/books/icon-web.svg)](https://vsokolov.org/bayesian_personalized_medicine/ "Online edition") [![Source on GitHub](https://vsokolov.org/books/icon-github.svg)](https://github.com/VadimSokolov/bayesian_personalized_medicine/tree/v1.0.0 "Source on GitHub")
+[![PDF](https://vsokolov.org/books/icon-pdf.svg)](https://github.com/VadimSokolov/bayesian_personalized_medicine/releases/download/v1.0.0/bayesian_personalized_medicine.pdf "PDF") [![Online edition](https://vsokolov.org/books/icon-web.svg)](https://vsokolov.org/bayesian_personalized_medicine/ "Online edition") [![Source on GitHub](https://vsokolov.org/books/icon-github.svg)](https://github.com/VadimSokolov/bayesian_personalized_medicine/tree/v1.0.0 "Source on GitHub") [![DOI 10.5281/zenodo.24562216](https://zenodo.org/badge/DOI/10.5281/zenodo.24562216.svg)](https://doi.org/10.5281/zenodo.24562216)
 
 ## Description
 

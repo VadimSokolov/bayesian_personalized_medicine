@@ -33,6 +33,7 @@
  "date_released": "2026-11-26",
  "publisher": "Independently published",
  "doi": "10.5281/zenodo.24562216",
+ "concept_doi": "10.5281/zenodo.24562215",
  "language": "en",
  "keywords": [
   "Bayesian decision theory",
@@ -73,6 +74,9 @@
   "repository": "https://github.com/VadimSokolov/bayesian_personalized_medicine",
   "source": "https://github.com/VadimSokolov/bayesian_personalized_medicine/tree/v1.0.0",
   "doi": "https://doi.org/10.5281/zenodo.24562216",
+  "concept_doi": "https://doi.org/10.5281/zenodo.24562215",
+  "zenodo": "https://zenodo.org/records/24562216",
+  "doi_badge": "https://zenodo.org/badge/DOI/10.5281/zenodo.24562216.svg",
   "icon_pdf": "https://vsokolov.org/books/icon-pdf.svg",
   "icon_github": "https://vsokolov.org/books/icon-github.svg",
   "icon_web": "https://vsokolov.org/books/icon-web.svg",
