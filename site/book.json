@@ -75,6 +75,8 @@
   "source": "https://github.com/VadimSokolov/bayesian_personalized_medicine/tree/v1.0.1",
   "doi": "https://doi.org/10.5281/zenodo.24564454",
   "concept_doi": "https://doi.org/10.5281/zenodo.24562215",
+  "zenodo": "https://zenodo.org/records/24564454",
+  "doi_badge": "https://zenodo.org/badge/DOI/10.5281/zenodo.24564454.svg",
   "icon_pdf": "https://vsokolov.org/books/icon-pdf.svg",
   "icon_github": "https://vsokolov.org/books/icon-github.svg",
   "icon_web": "https://vsokolov.org/books/icon-web.svg",
