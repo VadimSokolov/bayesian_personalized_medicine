@@ -112,5 +112,5 @@ The posterior variance of $\theta(x)$ is $0.08^2 + 0.07^2 x^2$, so uncertainty g
 3. In case two, add a test harm of $0.005$. How do the thresholds change?
 4. In case three, suppose $\beta_0$ and $\beta_1$ have posterior correlation $-0.5$. Recompute the probability column for $\theta(x) < -0.1$ in the biomarker table.
 5. In case three, find the biomarker value at which the posterior probability of meaningful benefit is exactly one half, and the fraction of a standard normal population below it.
-6. Design an enrichment trial for case three. If 400 new patients are drawn from the population with $x < 0$, by how much does the posterior standard deviation of $\beta_1$ fall?
+6. Design an enrichment trial for case three. Use the posterior in case three as the prior. Assume a binary outcome with log odds $\mathrm{logit}(0.3) + t\,\theta(x)$, where $t$ is the treatment indicator, the control log odds are known, allocation is 1:1, $x$ follows a standard normal truncated to $x < 0$, and the logistic likelihood is replaced by its normal approximation. If 400 new patients are drawn from the population with $x < 0$, by how much is the posterior standard deviation of $\beta_1$ expected to fall?
 :::

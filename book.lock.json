@@ -1,9 +1,9 @@
 {
  "edition": "1",
  "pdf": {
-  "bytes": 1949839,
+  "bytes": 1955943,
   "file": "pdf/bayesian_personalized_medicine.pdf",
-  "pages": 164,
+  "pages": 166,
   "parts": [
    {
     "first_page": "i",
@@ -78,61 +78,61 @@
    {
     "first_page": "107",
     "key": "10",
-    "last_page": "112",
-    "pages": 6,
+    "last_page": "114",
+    "pages": 8,
     "title": "Chapter 10. The Economics of a Development Program"
    },
    {
-    "first_page": "113",
+    "first_page": "115",
     "key": "11",
-    "last_page": "120",
+    "last_page": "122",
     "pages": 8,
     "title": "Chapter 11. The Value of Information"
    },
    {
-    "first_page": "121",
+    "first_page": "123",
     "key": "12",
-    "last_page": "134",
+    "last_page": "136",
     "pages": 14,
     "title": "Chapter 12. Regulatory Mechanisms and Strategic Experimentation"
    },
    {
-    "first_page": "135",
+    "first_page": "137",
     "key": "13",
-    "last_page": "138",
+    "last_page": "140",
     "pages": 4,
     "title": "Chapter 13. Implications for the Biotech Industry"
    },
    {
-    "first_page": "139",
+    "first_page": "141",
     "key": "14",
-    "last_page": "142",
+    "last_page": "144",
     "pages": 4,
     "title": "Chapter 14. Computation and AI Agents"
    },
    {
-    "first_page": "143",
+    "first_page": "145",
     "key": "",
-    "last_page": "150",
+    "last_page": "152",
     "pages": 8,
     "title": "References"
    },
    {
-    "first_page": "151",
+    "first_page": "153",
     "key": "A",
-    "last_page": "154",
+    "last_page": "156",
     "pages": 4,
     "title": "Appendix A. Distributions and Conjugate Updates"
    },
    {
-    "first_page": "155",
+    "first_page": "157",
     "key": "B",
-    "last_page": "156",
+    "last_page": "158",
     "pages": 2,
     "title": "Appendix B. Notation"
    }
   ],
-  "sha256": "e66f85d44825754f65fd91814825fa8be14a01432d4bb45bf9303c7659078059"
+  "sha256": "c5b6ce57ab9e51cfd37a9240478b4be53a1cf798dcf2a9ba8dd81aa6e3ced3fb"
  },
  "results": {
   "enforcement_substitutes_for_restriction": {
@@ -141,7 +141,7 @@
    "fingerprint": "f33924ae2cca",
    "label": "prp-audit",
    "number": "12.1",
-   "page": "122",
+   "page": "124",
    "printed": "Proposition 12.1",
    "verified_fingerprint": "f33924ae2cca",
    "verified_on": "2026-11-25"
@@ -163,7 +163,7 @@
    "fingerprint": "a63e50318a56",
    "label": "prp-specificity",
    "number": "13.1",
-   "page": "135",
+   "page": "137",
    "printed": "Proposition 13.1",
    "verified_fingerprint": "a63e50318a56",
    "verified_on": "2026-11-25"
@@ -217,6 +217,13 @@
  "zenodo": {
   "concept_doi": "10.5281/zenodo.24562215",
   "doi": "10.5281/zenodo.24562216",
+  "draft": {
+   "doi": "10.5281/zenodo.24564454",
+   "html": "https://zenodo.org/deposit/24564454",
+   "id": 24564454,
+   "reserved_on": "2026-11-26",
+   "version": "1.0.1"
+  },
   "html": "https://zenodo.org/records/24562216",
   "latest_id": 24562216,
   "tag": "v1.0.0",

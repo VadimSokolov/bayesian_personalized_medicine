@@ -302,7 +302,7 @@ a contraction in the supremum norm with modulus $\gamma$ when rewards are bounde
 
 ## In practice
 
-The target of an economic or clinical decision is the causal expected utility of @eq-eu-bayes: the utility of an action averaged over the interventional predictive and over the posterior of the structural parameters. Every quantity in this chapter is a functional of that posterior and inherits its properties. Efficiency in the nonparametric model depends on the prior, for instance a propensity aware one [@ray2020], not on computation or on the choice of criterion.
+The target of an economic or clinical decision is the causal expected utility of @eq-eu-bayes: the utility of an action averaged over the interventional predictive and over the posterior of the structural parameters. Every quantity in this chapter is a functional of that posterior. Whether the posterior of a given functional, such as the average effect, is efficient in the nonparametric model depends on the prior, for instance a propensity aware one [@ray2020], not on computation, and efficiency has to be checked separately for each functional a decision uses.
 
 Before fitting, the analyst states the regime and which parameters are invariant to the policy change. She fits a posterior over those parameters and simulates the counterfactual policy forward. She treats continuity at the threshold, parallel trends and exclusion as modeling assumptions with a sensitivity analysis rather than as labels. And she reports the probability that the decision is right, the acceptability curve across $\lambda$ and the posterior of $\tau(x)$ over the population to be treated, not an interval for a ratio of means.
 
@@ -318,7 +318,7 @@ With homogeneous effects, a fixed regime and squared error loss, DML and the pos
 - Expected utility is the area under the quantile function of utility, and a risk attitude is a distortion of the level at which that function is sampled. Programs A and B rank differently under the mean and under CVaR at levels below 0.75.
 - The regret of the Bayes policy is bounded by twice the Lipschitz constant times the posterior mean distance to the truth, and a plug in rule can reach a faster rate under a margin condition.
 - Dynamic decisions need the posterior to be updated along the trajectory. Averaging the transition law over the current posterior ignores that $\theta$ is persistent and that learning has value.
-- DML estimates a reduced form contrast under the historical regime. The posterior is needed for new regimes, for tail criteria and for decisions that turn on a probability.
+- DML estimates a reduced form contrast under the historical regime. A new regime needs a model of the parameters that the policy change leaves invariant, and the posterior of that model supplies tail criteria and the probability that a decision is right.
 
 ::: {.callout-tip title="Discussion questions"}
 1. In Newcomb's problem let the predictor be correct with probability $p$ whichever act the agent takes, let the opaque box contain $M$ if one box is predicted, let the transparent box contain $m<M$, and let $q$ be the agent's credence that the opaque box is full. Compute evidential and causal expected utilities of each act and find the values of $p$ for which the two theories disagree.

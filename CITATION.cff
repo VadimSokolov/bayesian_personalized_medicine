@@ -13,8 +13,8 @@ authors:
 - family-names: Polson
   given-names: Nicholas G.
   affiliation: Booth School of Business, University of Chicago
-version: 1.0.0
-doi: 10.5281/zenodo.24562216
+version: 1.0.1
+doi: 10.5281/zenodo.24564454
 date-released: '2026-11-26'
 license: CC-BY-4.0
 repository-code: https://github.com/VadimSokolov/bayesian_personalized_medicine
@@ -57,7 +57,7 @@ preferred-citation:
     given-names: Nicholas G.
     affiliation: Booth School of Business, University of Chicago
   year: 2026
-  doi: 10.5281/zenodo.24562216
+  doi: 10.5281/zenodo.24564454
   url: https://vsokolov.org/books/bayesian_personalized_medicine/
   publisher:
     name: Independently published

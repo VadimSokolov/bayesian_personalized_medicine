@@ -8,7 +8,7 @@ Most new medicines now originate in small and mid sized biotechnology companies 
 
 ## A readout is a posterior update
 
-Let $V_1$ be the value of a program if its next trial succeeds and $V_0$ its value if it fails, and let $p$ be the probability of success. Before the readout the program is worth $pV_1 + (1-p)V_0$. The readout replaces $p$ by one or zero, and the share price jumps accordingly. A Bayesian design changes this picture in two ways. Interim analyses replace one large jump with a sequence of smaller updates, as the posterior evolves. And the quantity $p$ itself is better estimated, because a design that reports predictive probabilities at its interims gives investors more than a single verdict at the end.
+Let $V_1$ be the value of a program if its next trial succeeds and $V_0$ its value if it fails, and let $p$ be the probability of success. Before the readout the program is worth $pV_1 + (1-p)V_0$. The readout replaces $p$ by one or zero, and the share price jumps accordingly. A Bayesian design with interim analyses can replace one large jump with a sequence of smaller updates. Investors do not see the interim predictive probabilities, which stay with the data monitoring committee, but each public decision to continue tells them that no stopping boundary was crossed, and $p$ moves accordingly.
 
 ## The value of saying no early
 
@@ -46,7 +46,7 @@ ggplot(d, aes(f, C, colour = factor(s), linetype = factor(s))) + geom_line() +
   theme_minimal()
 ```
 
-The lesson for a sponsor is that a Phase II design should be judged by its ability to kill drugs that do not work. ASTIN is the model: a Bayesian adaptive design over fifteen doses and placebo. Its futility rule was met at week 40. At week 48, as soon as the protocol's minimum of 500 evaluable patients was reached, its data monitoring committee recommended stopping recruitment, and the sponsor did so. In the final analysis the posterior probability of futility was 0.89 [@krams2003; @grievekrams2005]. The companion volume, Bayesian Clinical Trials, discusses it with the dose finding designs. The lesson for an investor is that a company whose Phase II designs have high specificity deserves a higher probability of Phase III success, and so of approval, than the industry base rate, and the base rate of approval is low: about 13.8 percent of programs entering Phase I reach approval, and 3.4 percent in oncology [@wong2019].
+The lesson for a sponsor is that a Phase II design should be judged by its ability to kill drugs that do not work. ASTIN is the model: a Bayesian adaptive design over fifteen doses and placebo. Its futility rule was met at week 40. At week 48, as soon as the protocol's minimum of 500 evaluable patients was reached, its data monitoring committee recommended stopping recruitment, and the sponsor did so. In the final analysis the posterior probability of futility was 0.89 [@krams2003; @grievekrams2005]. The companion volume, Bayesian Clinical Trials, discusses it with the dose finding designs. The lesson for an investor is that, for the same pipeline, Phase II designs with high specificity give a drug that reaches Phase III a higher probability of success there, and so of approval. The base rate of approval is low: about 13.8 percent of programs entering Phase I reach approval, and 3.4 percent in oncology [@wong2019].
 
 ## Biomarkers and enrichment
 
@@ -70,7 +70,7 @@ The obstacle to Bayesian designs in industry has been regulatory uncertainty: a 
 
 ## Who gains
 
-Patients gain from earlier decisions and fewer patients on inferior arms. Small biotechs gain from cheaper decisions, especially cheaper no decisions. Large pharmaceutical companies gain from better information when licensing assets, because a posterior gives the probability of an effect large enough to matter for the deal, which a p value does not. Investors gain from a more accurate $p$. The cost falls on programs that would have survived a standard Phase II only by luck.
+Patients gain from earlier decisions and fewer patients on inferior arms. Small biotechs gain from cheaper decisions, especially cheaper no decisions. Large pharmaceutical companies gain from better information when licensing assets, because a posterior gives the probability of an effect large enough to matter for the deal, which a p value does not. Investors gain from interim decisions that update $p$ before the final readout. The cost falls on programs that would have survived a standard Phase II only by luck.
 
 ::: {.callout-note title="Key points"}
 - Biotech companies are valued on the probability that the next readout succeeds, and a readout is a posterior update.

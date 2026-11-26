@@ -51,10 +51,10 @@ $$
 \Delta(\pi_t) = \beta\,\mathbb{E}\bigl[V(\pi_{t+1})\mid\pi_t\bigr] - c - U(\pi_t)
 $$
 
-is the option value of waiting. It can be positive only when the posterior is uncertain and the next observation is informative, and then only if the information is worth more than the cost of waiting. It shrinks as the posterior concentrates or as the cost of delay rises.
+is the option value of waiting. It can be positive only when the posterior is uncertain and the next observation is informative, and then only if the information is worth more than the cost of waiting. It depends on where the posterior lies relative to the decision threshold more than on how concentrated it is, and it shrinks as the cost of delay rises.
 
 ::: {#prp-waitnear}
-## Waiting has value only near the threshold
+## Waiting for one observation has value only near the threshold
 
 In the two action problem with treatment threshold $p_T$, suppose the next observation is a fixed experiment, one whose distribution given disease status does not depend on $p_t$, and let $p_{t+1}$ be the posterior after it, so that $\mathbb{E}[p_{t+1}\mid p_t] = p_t$. The one period value of information is
 
@@ -69,7 +69,7 @@ where $U_1$ and $U_0$ are the linear utilities of treating and not treating. It 
 The function $p\mapsto\max\{U_1(p),U_0(p)\}$ is convex and piecewise linear with a kink at $p_T$. By Jensen's inequality the value of information is nonnegative, and it is zero exactly when the posterior next period stays on one linear piece. For a fixed experiment with likelihoods $L_1(y)$ under disease and $L_0(y)$ without, normalize $U_0=0$, so that $U_1(p)=pB-(1-p)H$. Then the first term of $\mathrm{VOI}(p_t)$ equals $\sum_y\max\{p_tL_1(y)B-(1-p_t)L_0(y)H,\,0\}$, a sum over $y$ of maxima of functions linear in $p_t$, so it is convex in $p_t$. The second term is linear on each side of $p_T$. Hence $\mathrm{VOI}$ is convex on $[0,p_T]$ and on $[p_T,1]$, and since it is zero at $p_t=0$ and $p_t=1$ its maximum is at $p_T$. For the two result test of the previous section the value is piecewise linear in $p_t$, rising from zero at the testing threshold to its peak at $p_T$ and falling to zero at the test treatment threshold.
 :::
 
-The proposition formalizes a clinical intuition. When a patient is clearly in need of treatment or clearly not, there is nothing to wait for. Waiting has value only when the patient is near the threshold and the next observation might move them across it, and then only if the cost of delay is smaller than the value of the information. @fig-voi-timing shows the value of the test of the previous section as a function of the current probability of disease.
+The proposition formalizes a clinical intuition. When a patient is clearly in need of treatment or clearly not, there is nothing to wait for. Waiting one period for a single observation has value only when the patient is near the threshold and that observation might move them across it, and then only if the cost of delay is smaller than the value of the information. Over several periods, observations that together can move the patient across the threshold can make waiting worthwhile even when the next one alone cannot. @fig-voi-timing shows the value of the test of the previous section as a function of the current probability of disease.
 
 ```{r}
 #| label: fig-voi-timing
@@ -89,7 +89,7 @@ ggplot(data.frame(p, voi), aes(p, voi)) + geom_line() +
 
 Active surveillance of low risk prostate cancer, watchful waiting for an aneurysm, and monitoring of a premalignant lesion share a structure. The disease is indolent now but may change to an aggressive state at an unknown time $\nu$. Observations, a PSA level, an imaging study, a biopsy, carry noisy information about whether the change has occurred. Intervening too early exposes the patient to the harms of treatment for a disease that might never have progressed; intervening too late lets the disease advance.
 
-@shiryaev1963 gave the Bayesian formulation, the problem of quickest detection. Let $\nu$ have a geometric prior with parameter $\rho$, the per period probability of progression. Let observations have density $g_0$ before the change and $g_1$ after it. Choose a stopping time $\tau$ to minimize
+@shiryaev1963 gave the Bayesian formulation, the problem of quickest detection. Let $\nu$ have a geometric prior with parameter $\rho$, the per period probability of progression. Given $\nu$, let the observations be independent, with density $g_0$ before the change and $g_1$ after it. Choose a stopping time $\tau$ to minimize
 
 $$
 \Pr(\tau<\nu) + c\,\mathbb{E}\bigl[(\tau-\nu)^+\bigr],
@@ -143,7 +143,7 @@ The Bayesian element enters through $\lambda(t)$. A person's risk is not known; 
 
 **When to start antiretroviral therapy.** Before 2015 many guidelines recommended deferring antiretroviral therapy for HIV until the CD4 count fell below a threshold, on the reasoning that early treatment exposed patients to toxicity and cost before it was needed. The START trial randomized 4685 adults with CD4 counts above 500 to immediate or deferred therapy and found that immediate therapy substantially reduced serious AIDS and non AIDS events [@insight2015]. In the language of this chapter, the trial showed that the cost of waiting, the per period hazard of serious events with untreated infection, was larger than had been assumed, which lowered the treatment threshold to the point of diagnosis.
 
-**When to start dialysis.** The IDEAL trial randomized 828 adults with progressive chronic kidney disease to start dialysis early or late, defined by estimated kidney function, and found no difference in survival [@cooper2010]. Here the trial showed that the cost of waiting was close to zero: patients in the late group started dialysis on average several months later without harm, so waiting saved months of treatment burden at no cost in outcomes.
+**When to start dialysis.** The IDEAL trial randomized 828 adults with progressive chronic kidney disease to start dialysis early or late, defined by estimated kidney function, and found no significant difference in survival (hazard ratio for death with early start 1.04, 95% CI 0.83 to 1.30) [@cooper2010]. Here the trial suggested that the cost of waiting was small: patients in the late group started dialysis a median of 7.4 months after randomization against 1.8 months in the early group, with no significant difference in survival or adverse events, although the interval does not rule out a moderate harm from waiting.
 
 **Active surveillance.** @sec-modal-doctor showed that for low risk prostate cancer the Bayes action is now active surveillance with escalation on progression. Surveillance is a quickest detection problem. Its protocols, repeat biopsy at fixed intervals, MRI, PSA kinetics, are a schedule for collecting observations, and the decision to intervene should be a threshold on the posterior probability of progression, updated by each observation.
 
@@ -157,16 +157,16 @@ Every timing decision trades the value of better information against the cost of
 
 ::: {.callout-note title="Key points"}
 - A treatment has a threshold probability $H/(B+H)$, a ratio of harm to total stakes; a test is worth doing only between a lower testing threshold and an upper test treatment threshold.
-- Waiting has value only when the posterior is near a decision threshold and the next observation can move it across.
+- Waiting one period for a single observation has value only when the posterior is near a decision threshold and that observation can move it across.
 - In surveillance, the Bayes rule intervenes when the posterior probability of progression crosses a threshold, not when a single marker changes by a fixed amount.
 - In the stylized screening model, the optimal examination frequency grows with the square root of incidence.
-- START showed that the cost of waiting was higher than assumed; IDEAL found no survival cost of waiting.
+- START showed that the cost of waiting was higher than assumed; IDEAL found no significant survival cost of waiting.
 :::
 
 ::: {.callout-note title="Discussion questions"}
 1. Prove that the testing threshold and the test treatment threshold bracket $p_T$ for any test with $s + f > 1$.
-2. Implement the Shiryaev recursion (@eq-shiryaev) for Gaussian observations with mean 0 before the change and mean 1 after, with $\rho = 0.02$. Find by simulation the threshold $A^\star$ that minimizes the risk with $c = 0.05$.
-3. In the dialysis example, suppose waiting carries a per month hazard $h$ of a serious event and saves one month of dialysis valued at $u$ QALYs. Derive the condition under which waiting is optimal, and interpret the IDEAL result in terms of $h$ and $u$.
+2. Implement the Shiryaev recursion (@eq-shiryaev) for independent Gaussian observations with variance 1, mean 0 before the change and mean 1 after, with $\rho = 0.02$. Find by simulation the threshold $A^\star$ that minimizes the risk with $c = 0.05$.
+3. In the dialysis example, suppose waiting carries a per month hazard $h$ of a serious event that costs $L$ QALYs and saves one month of dialysis valued at $u$ QALYs. Derive the condition under which waiting is optimal, and interpret the IDEAL result in terms of $h$, $L$ and $u$.
 4. In the screening model, suppose $\lambda$ doubles between ages 40 and 50. By what factor should the screening interval shrink? Compare with a policy that halves the interval.
 5. Explain why a fixed PSA velocity trigger for intervention is not a Bayes rule, and write down the posterior quantity that should replace it.
 :::

@@ -6,7 +6,7 @@
 
 A decision maker who announces prices for bets on uncertain events is coherent if no combination of those bets guarantees a loss. The Dutch book theorem of de Finetti says that prices are coherent if and only if they obey the axioms of probability (finitely additive ones) [@definetti1937; @parmigiani2009]. Temporal coherence extends the argument to updating. If prices after seeing data $x$ are announced in advance as conditional prices, avoiding a sure loss across the two periods requires that the new prices equal the conditional probabilities given $x$, which is Bayes' rule.
 
-For trials the consequence is concrete. A data monitoring committee that announces in the protocol how it will act on each possible interim result, and then acts differently when the result arrives, is incoherent in an analogous sense: its announced and actual actions are inconsistent. Prespecification, which regulators demand for frequentist reasons, is also what temporal coherence demands. The Bayesian and the regulator agree that the rule must be written down; they disagree about which rule.
+For trials the consequence is concrete. A data monitoring committee that announces in the protocol how it will act on each possible interim result, and then acts differently when the result arrives, is incoherent in an analogous sense: its announced and actual actions are inconsistent. Temporal coherence does not require a rule to be written down in advance; it requires that a rule, once announced, be followed. Regulators demand prespecification for frequentist reasons. Once the rule is written down, the Bayesian and the regulator agree that it binds; they disagree about which rule to write.
 
 ## Utility for medical decisions
 
@@ -56,7 +56,7 @@ The minimax rule is a Bayes rule for the least favorable prior, the prior at whi
 
 A rule is admissible if no other rule has risk at least as small in every state and strictly smaller in some. The complete class theorems [@regwald1950] say that, under mild conditions, every admissible rule is a Bayes rule or a limit of Bayes rules. For trial design this is a strong statement: any design and analysis that is admissible is Bayes, or a limit of Bayes rules, for some prior under its loss, and the only question is whether those implied inputs are reasonable. The companion volume draws out the implied loss ratio of the Neyman Pearson test; the complete class theorem says that the exercise is always possible.
 
-Stein's result [@stein1956inadmissibility] is the counterexample that keeps the theory honest. With $K \geq 3$ arms whose effect estimates are $X_k \sim N(\theta_k, 1)$, the unbiased estimator $X$ is inadmissible under squared error. The James Stein estimator [@james1961]
+Stein's result [@stein1956inadmissibility] is the counterexample that keeps the theory honest. With $K \geq 3$ arms whose effect estimates are independent, $X_k \sim N(\theta_k, 1)$, the unbiased estimator $X$ is inadmissible under total squared error $\sum_k (\hat\theta_k - \theta_k)^2$. The James Stein estimator [@james1961]
 
 $$
 \hat\theta^{JS} = \left(1 - \frac{K - 2}{\lVert X\rVert^2}\right) X
@@ -98,7 +98,7 @@ $$
 \mathcal{I}(e) = \mathbb{E}_X\left[\mathrm{KL}\bigl(\pi(\theta \mid X) \,\Vert\, \pi(\theta)\bigr)\right],
 $$
 
-the mutual information between $\theta$ and the data. It is nonnegative, additive in sequence (the information in two experiments is that of the first plus the expected information of the second given the first), and increasing in the Blackwell order [@blackwell1953]. For a normal mean with prior variance $\tau^2$ (a different $\tau$ from the between group standard deviation above) and data of precision $n/\sigma^2$, measured in nats (natural logarithms, used throughout this section),
+the mutual information between $\theta$ and the data. It is nonnegative, additive in sequence (the information in two experiments is that of the first plus the expected information of the second given the first), and increasing in the Blackwell order [@blackwell1953]. For a normal mean with a normal prior of variance $\tau^2$ (a different $\tau$ from the between group standard deviation above) and data of precision $n/\sigma^2$, measured in nats (natural logarithms, used throughout this section),
 
 $$
 \mathcal{I}(n) = \tfrac{1}{2}\log\left(1 + \frac{n\tau^2}{\sigma^2}\right).
@@ -188,7 +188,7 @@ oc <- t(sapply(c(0.2, 0.3, 0.45), function(p) stop_oc(d, p)))
 kable(data.frame(p = c(0.2, 0.3, 0.45), oc), digits = c(2, 3, 1), col.names = c("True $p$", "Probability of adoption", "Expected patients"))
 ```
 
-With true $p = 0.2$ the drug is adopted 5 percent of the time after 25 patients on average; with $p = 0.3$, exactly at the boundary, half the time after 32; with $p = 0.45$, 98 percent of the time after 19. The design has no type I error target, yet its error rates are small where the stakes are large and large only where the two actions are nearly equivalent. This is the general shape of Bayes sequential designs, and the companion volume treats the Gittins index and bandit designs that solve the multi arm version.
+With true $p = 0.2$ the drug is adopted 5 percent of the time after 25 patients on average; with $p = 0.3$, exactly at the boundary, half the time after 32; with $p = 0.45$, 98 percent of the time after 19. The design has no type I error target, yet its error rates are small where the stakes are large and large only where the two actions are nearly equivalent. This is the general shape of Bayes sequential designs, and the companion volume treats the Gittins index and bandit designs for related multi arm problems with discounted rewards to patients in the trial.
 
 ::: {.callout-note title="Key points"}
 - Ignoring the prior is a prior. The minimax rule is Bayes for the least favorable prior, which in the diagnostic example is the boundary patient. A clinician who knows more should use it.

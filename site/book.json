@@ -29,10 +29,10 @@
  "credit_names": "Sokolova, Sokolov and Polson",
  "year": "2026",
  "edition": "1",
- "version": "1.0.0",
+ "version": "1.0.1",
  "date_released": "2026-11-26",
  "publisher": "Independently published",
- "doi": "10.5281/zenodo.24562216",
+ "doi": "10.5281/zenodo.24564454",
  "concept_doi": "10.5281/zenodo.24562215",
  "language": "en",
  "keywords": [
@@ -62,21 +62,19 @@
   "url": "https://opensource.org/license/mit"
  },
  "release": {
-  "tag": "v1.0.0",
-  "url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/releases/tag/v1.0.0"
+  "tag": "v1.0.1",
+  "url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/releases/tag/v1.0.1"
  },
  "links": {
   "page": "https://vsokolov.org/books/bayesian_personalized_medicine/",
   "page_markdown": "https://vsokolov.org/books/bayesian_personalized_medicine/index.html.md",
   "results": "https://vsokolov.org/books/bayesian_personalized_medicine/results.html",
   "results_markdown": "https://vsokolov.org/books/bayesian_personalized_medicine/results.html.md",
-  "pdf": "https://github.com/VadimSokolov/bayesian_personalized_medicine/releases/download/v1.0.0/bayesian_personalized_medicine.pdf",
+  "pdf": "https://github.com/VadimSokolov/bayesian_personalized_medicine/releases/download/v1.0.1/bayesian_personalized_medicine.pdf",
   "repository": "https://github.com/VadimSokolov/bayesian_personalized_medicine",
-  "source": "https://github.com/VadimSokolov/bayesian_personalized_medicine/tree/v1.0.0",
-  "doi": "https://doi.org/10.5281/zenodo.24562216",
+  "source": "https://github.com/VadimSokolov/bayesian_personalized_medicine/tree/v1.0.1",
+  "doi": "https://doi.org/10.5281/zenodo.24564454",
   "concept_doi": "https://doi.org/10.5281/zenodo.24562215",
-  "zenodo": "https://zenodo.org/records/24562216",
-  "doi_badge": "https://zenodo.org/badge/DOI/10.5281/zenodo.24562216.svg",
   "icon_pdf": "https://vsokolov.org/books/icon-pdf.svg",
   "icon_github": "https://vsokolov.org/books/icon-github.svg",
   "icon_web": "https://vsokolov.org/books/icon-web.svg",
@@ -84,16 +82,16 @@
   "cover": "https://vsokolov.org/books/bayesian_personalized_medicine/cover.jpg"
  },
  "citation": {
-  "text": "Sokolova, Sokolov and Polson (2026), Bayesian Personalized Medicine: Utility, Value and Decision, edition 1, https://doi.org/10.5281/zenodo.24562216.",
-  "bibtex": "@book{sokolovasokolovpolson2026bayesian_personalized_medicine,\n  author = {Sokolova, Alexandra and Sokolov, Vadim and Polson, Nicholas G.},\n  title = {{Bayesian Personalized Medicine: Utility, Value and Decision}},\n  year = {2026},\n  publisher = {Independently published},\n  doi = {10.5281/zenodo.24562216},\n  url = {https://vsokolov.org/books/bayesian_personalized_medicine/}\n}",
+  "text": "Sokolova, Sokolov and Polson (2026), Bayesian Personalized Medicine: Utility, Value and Decision, edition 1, https://doi.org/10.5281/zenodo.24564454.",
+  "bibtex": "@book{sokolovasokolovpolson2026bayesian_personalized_medicine,\n  author = {Sokolova, Alexandra and Sokolov, Vadim and Polson, Nicholas G.},\n  title = {{Bayesian Personalized Medicine: Utility, Value and Decision}},\n  year = {2026},\n  publisher = {Independently published},\n  doi = {10.5281/zenodo.24564454},\n  url = {https://vsokolov.org/books/bayesian_personalized_medicine/}\n}",
   "bibkey": "sokolovasokolovpolson2026bayesian_personalized_medicine",
   "example": "Sokolova, Sokolov and Polson (2026), Proposition 3.1"
  },
  "pdf": {
   "file": "bayesian_personalized_medicine.pdf",
-  "pages": 164,
-  "bytes": 1949839,
-  "sha256": "e66f85d44825754f65fd91814825fa8be14a01432d4bb45bf9303c7659078059"
+  "pages": 166,
+  "bytes": 1955943,
+  "sha256": "c5b6ce57ab9e51cfd37a9240478b4be53a1cf798dcf2a9ba8dd81aa6e3ced3fb"
  },
  "bundle": {
   "page": "site/index.md",
@@ -105,7 +103,7 @@
  "serve": [
   {
    "path": "cover.jpg",
-   "url": "https://raw.githubusercontent.com/VadimSokolov/bayesian_personalized_medicine/v1.0.0/pdf/cover.jpg"
+   "url": "https://raw.githubusercontent.com/VadimSokolov/bayesian_personalized_medicine/v1.0.1/pdf/cover.jpg"
   }
  ],
  "chapters": [
@@ -214,8 +212,8 @@
    "stem": "10_the_economics_of_a_development_program",
    "url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/main/summaries/10_the_economics_of_a_development_program.md",
    "first_page": "107",
-   "last_page": "112",
-   "pages": 6,
+   "last_page": "114",
+   "pages": 8,
    "summary_markdown": "https://raw.githubusercontent.com/VadimSokolov/bayesian_personalized_medicine/main/summaries/10_the_economics_of_a_development_program.md",
    "summary": "What is a clinical trial worth inside a drug development program, and how do the sponsor's decisions follow from one posterior? The chapter sets out program costs, phase attrition and time, risk adjusted net present value (rNPV), and the program as a real option in which each phase buys information and the right to abandon. It discusses portfolios with correlated outcomes under a hierarchical prior, and the patent clock, which pushes sponsors toward surrogate endpoints (Budish, Roin and Williams 2015). A hypothetical program is then followed through five decisions: the dose from Beta posteriors at five dose levels with a toxicity target; the go decision after a Phase II trial under flat and skeptical normal priors; the size of the pivotal trial by assurance (probability of success averaged over the posterior) and expected net present value; interim monitoring with predictive probability; and the label and price, where the payer's posterior and the cost effectiveness threshold in QALYs differ from the regulator's. The chapter contrasts this posterior based program with the conventional one based on p values, power at the estimate and conditional power. It states no new theorems and uses closed form normal calculations.\n\n#### From the literature\n\n- Real options view of staged development and the value of abandonment (standard real options theory applied to development).\n- Assurance, the prior averaged probability of trial success, and predictive probability for interim monitoring.\n- Patent terms running from filing penalize long horizon endpoints and favor surrogates (Budish, Roin and Williams 2015).\n- Phase transition and cost benchmarks for development (DiMasi, Grabowski and Hansen 2016, as cited in the chapter).\n- Cost effectiveness decisions based on incremental net monetary benefit and QALYs.\n- The O'Brien and Fleming group sequential boundary.\n\n#### New results\n\nNo new results of this chapter are catalogued.\n\n#### Key terms\n\ndrug development program, risk adjusted net present value, rNPV, phase attrition, real option, option to abandon, portfolio, hierarchical prior, patent clock, surrogate endpoint, dose escalation, dose limiting toxicity, Beta posterior, proof of concept, Phase II, Phase III, go no go decision, skeptical prior, assurance, probability of success, sample size, interim analysis, predictive probability, conditional power, O'Brien and Fleming, label, pricing, payer, QALY, cost effectiveness, sponsor decision"
   },
@@ -224,8 +222,8 @@
    "title": "The Value of Information",
    "stem": "11_the_value_of_information",
    "url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/main/summaries/11_the_value_of_information.md",
-   "first_page": "113",
-   "last_page": "120",
+   "first_page": "115",
+   "last_page": "122",
    "pages": 8,
    "summary_markdown": "https://raw.githubusercontent.com/VadimSokolov/bayesian_personalized_medicine/main/summaries/11_the_value_of_information.md",
    "summary": "How much is a trial worth, and how large should it be? The chapter applies value of information analysis to trial design and research priority setting. It defines the expected value of perfect information (EVPI) for an adoption decision with normal prior and gives its closed form, then the expected value of sample information (EVSI) through the preposterior distribution of the posterior mean, with the population adjustment that trial patients do not benefit from the decision they inform. A worked example shows EVSI rising to EVPI and then falling, an optimal trial size that moves with the size of the future population, and the contrast with a power calculation, which ignores that population. Further sections cover cost effectiveness, incremental net monetary benefit and the acceptability curve with exact normal formulas, EVPI per patient and for a population, the GUSTO reanalysis as a threshold sensitivity example, and the sponsor's expected net gain, which has a minimum efficient scale. A closing case treats the 1995 television appeal by Michael Milken for families with prostate cancer as a value of information decision: the value of acceleration, the option value of the cohort and samples, and a sensitivity analysis with hypothetical inputs. The chapter states no new theorems.\n\n#### From the literature\n\n- Expected value of perfect information and of sample information for health technology adoption (Claxton and Posnett 1996).\n- The irrelevance of inference: adoption should follow the posterior mean of net benefit, not statistical significance (Claxton 1999).\n- Cost effectiveness acceptability curves and incremental net monetary benefit.\n- Option value as the expected positive part of a normal payoff.\n- The GUSTO trial of tissue plasminogen activator (Mark et al. 1995, as cited in the chapter).\n- The Milken television appeal and the Prostate Cancer Foundation history (Daniels 2004; Prostate Cancer Foundation 2025).\n\n#### New results\n\nNo new results of this chapter are catalogued.\n\n#### Key terms\n\nvalue of information, expected value of perfect information, EVPI, expected value of sample information, EVSI, preposterior analysis, optimal sample size, trial size, population EVSI, research priority setting, health technology assessment, cost effectiveness, net monetary benefit, willingness to pay, acceptability curve, CEAC, partial EVPI, expected net gain, minimum efficient scale, irrelevance of inference, power calculation, real option, value of acceleration, option value, Milken, prostate cancer, GUSTO, discounting"
@@ -235,30 +233,30 @@
    "title": "Regulatory Mechanisms and Strategic Experimentation",
    "stem": "12_regulatory_mechanisms_and_strategic_experimentation",
    "url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/main/summaries/12_regulatory_mechanisms_and_strategic_experimentation.md",
-   "first_page": "121",
-   "last_page": "134",
+   "first_page": "123",
+   "last_page": "136",
    "pages": 14,
    "summary_markdown": "https://raw.githubusercontent.com/VadimSokolov/bayesian_personalized_medicine/main/summaries/12_regulatory_mechanisms_and_strategic_experimentation.md",
-   "summary": "This chapter asks how a drug regulator should set its approval rule when sponsors respond strategically to it, and what happens when several sponsors learn from each other's trials of the same target. It treats approval as a test of a point null with an evidence threshold set by prior null odds and the ratio of harm from a false approval to harm from a missed approval, expressed with e values, e processes, Bayes factors, Markov's inequality and Ville's inequality. It models auditing as costly state verification in the style of Townsend, with the penalty pushed to the limited liability bound as in Becker, proves that cheaper audits or higher maximum penalties let the regulator permit a larger set of analyses, and proposes a protocol in which the sponsor registers a prior before unblinding and may then analyse the data freely. The chapter reads the 2026 FDA draft guidance on Bayesian methods against that protocol and discusses subgroups, indication specific significance levels, the patent clock, data monitoring committees, platform trials and the two trial rule. The second half covers strategic experimentation: the two armed bandit, free riding and encouragement in the Bolton and Harris game, the exponential bandit of Keller, Rady and Cripps, cutoff beliefs, and levers for regulators and payers.\n\n#### From the literature\n\n- Costly state verification (Townsend 1979) and the economics of crime and deterrence (Becker 1968).\n- Optimal significance levels as a decision problem (Tetenov 2016).\n- A sample size indexed evidential threshold (Jeffreys 1936) and monitoring by accumulated betting odds (Cornfield 1966).\n- Uninformative equilibria of a cheap talk model of approval, and truthful prior weights in the horse race case under a logarithmic objective (Polson 2026, working paper).\n- Underinvestment in long horizon trials because the patent term runs from filing (Budish, Roin and Williams 2015).\n- Strategic experimentation with bandits: free riding and encouragement effects (Bolton and Harris 1999) and the exponential bandit game (Keller, Rady and Cripps 2005).\n- Batching as a remedy for continuous trading (Budish, Cramton and Shim 2015).\n- Selective publication of antidepressant trials (Turner et al. 2008) and trial registration as a condition of publication (De Angelis et al. 2004).\n\n#### New results\n\nProposition 12.1 shows that enforcement substitutes for restriction of the analysis set, under the stated monotonicity and interior optimum assumptions.\n\n- [Enforcement substitutes for restriction of the permitted analysis set](https://vsokolov.org/books/bayesian_personalized_medicine/results.html#enforcement_substitutes_for_restriction) (Proposition 12.1, page 122; proved): A cheaper audit technology or a higher maximum penalty optimally lets the regulator permit a larger set of sponsor analyses instead of a smaller one, when the deviation gain rises with the richness of the analysis set. First stated in Polson (2026), Regulate the prior, not the protocol: clinical trials as market design, working paper.\n\n#### Key terms\n\nregulatory mechanism design, approval threshold, e value, e process, Bayes factor, Markov inequality, Ville inequality, false approval rate, type I error, costly state verification, audit, penalty, registered prior, prior registration, pre specification, FDA draft guidance 2026, Bayesian guidance, subgroup analysis, significance level, patent clock, data monitoring committee, platform trial, two trial rule, strategic experimentation, exponential bandit, two armed bandit, free riding, encouragement effect, information as a public good, cutoff belief"
+   "summary": "This chapter asks how a drug regulator should set its approval rule when sponsors respond strategically to it, and what happens when several sponsors learn from each other's trials of the same target. It treats approval as a test of a point null with an evidence threshold set by prior null odds and the ratio of harm from a false approval to harm from a missed approval, expressed with e values, e processes, Bayes factors, Markov's inequality and Ville's inequality. It models auditing as costly state verification in the style of Townsend, with the penalty pushed to the limited liability bound as in Becker, proves that cheaper audits or higher maximum penalties let the regulator permit a larger set of analyses, and proposes a protocol in which the sponsor registers a prior before unblinding and may then analyse the data freely. The chapter reads the 2026 FDA draft guidance on Bayesian methods against that protocol and discusses subgroups, indication specific significance levels, the patent clock, data monitoring committees, platform trials and the two trial rule. The second half covers strategic experimentation: the two armed bandit, free riding and encouragement in the Bolton and Harris game, the exponential bandit of Keller, Rady and Cripps, cutoff beliefs, and levers for regulators and payers.\n\n#### From the literature\n\n- Costly state verification (Townsend 1979) and the economics of crime and deterrence (Becker 1968).\n- Optimal significance levels as a decision problem (Tetenov 2016).\n- A sample size indexed evidential threshold (Jeffreys 1936) and monitoring by accumulated betting odds (Cornfield 1966).\n- Uninformative equilibria of a cheap talk model of approval, and truthful prior weights in the horse race case under a logarithmic objective (Polson 2026, working paper).\n- Underinvestment in long horizon trials because the patent term runs from filing (Budish, Roin and Williams 2015).\n- Strategic experimentation with bandits: free riding and encouragement effects (Bolton and Harris 1999) and the exponential bandit game (Keller, Rady and Cripps 2005).\n- Batching as a remedy for continuous trading (Budish, Cramton and Shim 2015).\n- Selective publication of antidepressant trials (Turner et al. 2008) and trial registration as a condition of publication (De Angelis et al. 2004).\n\n#### New results\n\nProposition 12.1 shows that enforcement substitutes for restriction of the analysis set, under the stated monotonicity and interior optimum assumptions.\n\n- [Enforcement substitutes for restriction of the permitted analysis set](https://vsokolov.org/books/bayesian_personalized_medicine/results.html#enforcement_substitutes_for_restriction) (Proposition 12.1, page 124; proved): A cheaper audit technology or a higher maximum penalty optimally lets the regulator permit a larger set of sponsor analyses instead of a smaller one, when the deviation gain rises with the richness of the analysis set. First stated in Polson (2026), Regulate the prior, not the protocol: clinical trials as market design, working paper.\n\n#### Key terms\n\nregulatory mechanism design, approval threshold, e value, e process, Bayes factor, Markov inequality, Ville inequality, false approval rate, type I error, costly state verification, audit, penalty, registered prior, prior registration, pre specification, FDA draft guidance 2026, Bayesian guidance, subgroup analysis, significance level, patent clock, data monitoring committee, platform trial, two trial rule, strategic experimentation, exponential bandit, two armed bandit, free riding, encouragement effect, information as a public good, cutoff belief"
   },
   {
    "key": "13",
    "title": "Implications for the Biotech Industry",
    "stem": "13_implications_for_the_biotech_industry",
    "url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/main/summaries/13_implications_for_the_biotech_industry.md",
-   "first_page": "135",
-   "last_page": "138",
+   "first_page": "137",
+   "last_page": "140",
    "pages": 4,
    "summary_markdown": "https://raw.githubusercontent.com/VadimSokolov/bayesian_personalized_medicine/main/summaries/13_implications_for_the_biotech_industry.md",
-   "summary": "This chapter asks what a Bayesian approach to evidence means for the economics of the biotech industry, which is organized around trial readouts. It treats a trial readout as a posterior update of program value, and interim analyses as a sequence of smaller updates. Its main calculation treats a Phase II trial as a diagnostic test with sensitivity and specificity, and derives the expected cost per approved drug from the prior probability that a drug works, the Phase III success probability and the costs of the two phases. It proves that, under a stated condition, raising Phase II specificity lowers the cost per approval more than the same gain in sensitivity, and illustrates this with a numerical example and a figure. It then discusses the value of saying no early, with the ASTIN dose finding trial as an example, and the base rates of approval for programs entering Phase I. Further sections cover biomarkers and enrichment, design as an asset, historical data as a prior through meta analytic predictive priors, time as the largest currency, regulatory risk and who gains from the change.\n\n#### From the literature\n\n- Phase II futility stopping in the ASTIN trial (Krams et al. 2003; Grieve and Krams 2005).\n- Base rates of clinical development success (Wong, Siah and Lo 2019).\n- Meta analytic predictive priors for historical control data (Neuenschwander et al. 2010; Schmidli et al. 2014).\n- The 2026 FDA draft guidance on Bayesian methods (FDA 2026).\n\n#### New results\n\nProposition 13.1 gives the cost per approved drug in terms of Phase II sensitivity and specificity.\n\n- [Phase II specificity and cost per approved drug](https://vsokolov.org/books/bayesian_personalized_medicine/results.html#phase2_specificity_cost_per_approval) (Proposition 13.1, page 135; proved): Treating Phase II as a diagnostic test, specificity lowers the cost per approved drug more than the same gain in sensitivity under a stated condition on costs and accuracy. New in this book.\n\n#### Key terms\n\nbiotech, drug development economics, cost per approval, Phase II, Phase III, specificity, sensitivity, go no go decision, futility, readout, posterior update, probability of success, predictive probability, ASTIN, biomarker, enrichment, historical data, meta analytic predictive prior, regulatory risk, venture financing, attrition, success rate"
+   "summary": "This chapter asks what a Bayesian approach to evidence means for the economics of the biotech industry, which is organized around trial readouts. It treats a trial readout as a posterior update of program value, and interim analyses as a sequence of smaller updates. Its main calculation treats a Phase II trial as a diagnostic test with sensitivity and specificity, and derives the expected cost per approved drug from the prior probability that a drug works, the Phase III success probability and the costs of the two phases. It proves that, under a stated condition, raising Phase II specificity lowers the cost per approval more than the same gain in sensitivity, and illustrates this with a numerical example and a figure. It then discusses the value of saying no early, with the ASTIN dose finding trial as an example, and the base rates of approval for programs entering Phase I. Further sections cover biomarkers and enrichment, design as an asset, historical data as a prior through meta analytic predictive priors, time as the largest currency, regulatory risk and who gains from the change.\n\n#### From the literature\n\n- Phase II futility stopping in the ASTIN trial (Krams et al. 2003; Grieve and Krams 2005).\n- Base rates of clinical development success (Wong, Siah and Lo 2019).\n- Meta analytic predictive priors for historical control data (Neuenschwander et al. 2010; Schmidli et al. 2014).\n- The 2026 FDA draft guidance on Bayesian methods (FDA 2026).\n\n#### New results\n\nProposition 13.1 gives the cost per approved drug in terms of Phase II sensitivity and specificity.\n\n- [Phase II specificity and cost per approved drug](https://vsokolov.org/books/bayesian_personalized_medicine/results.html#phase2_specificity_cost_per_approval) (Proposition 13.1, page 137; proved): Treating Phase II as a diagnostic test, specificity lowers the cost per approved drug more than the same gain in sensitivity under a stated condition on costs and accuracy. New in this book.\n\n#### Key terms\n\nbiotech, drug development economics, cost per approval, Phase II, Phase III, specificity, sensitivity, go no go decision, futility, readout, posterior update, probability of success, predictive probability, ASTIN, biomarker, enrichment, historical data, meta analytic predictive prior, regulatory risk, venture financing, attrition, success rate"
   },
   {
    "key": "14",
    "title": "Computation and AI Agents",
    "stem": "14_computation_and_ai_agents",
    "url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/main/summaries/14_computation_and_ai_agents.md",
-   "first_page": "139",
-   "last_page": "142",
+   "first_page": "141",
+   "last_page": "144",
    "pages": 4,
    "summary_markdown": "https://raw.githubusercontent.com/VadimSokolov/bayesian_personalized_medicine/main/summaries/14_computation_and_ai_agents.md",
    "summary": "This chapter surveys the computation behind Bayesian trial design and the governance of AI agents used in trial operations. It covers conjugate updates and quadrature for interim decisions, Markov chain Monte Carlo (Gibbs sampling, Metropolis Hastings, Hamiltonian Monte Carlo and Stan) for hierarchical models, Pólya Gamma augmentation for Bayesian logistic regression with binary outcomes, and sequential Monte Carlo for posteriors updated after every patient, shown on a beta binomial model against the exact posterior. It then treats simulation of design operating characteristics, including type I error, power and expected sample size, and generative Bayesian computation, in which a neural network learns the map from data to posterior. The last sections treat AI agents as computerized systems that need validation, an audit trail and a named accountable person, link cheap reproduction by agents to the audit argument of the regulatory mechanisms chapter, and list what a Bayesian submission to a regulator should document, in light of the 2026 FDA draft guidance. The chapter states no new theorems.\n\n#### From the literature\n\n- Numerical integration for early Bayesian trial analysis (Racine, Grieve, Fluhler and Smith 1986).\n- The Gibbs sampler for hierarchical models (Gelfand, Hills, Racine Poon and Smith 1990).\n- Pólya Gamma data augmentation for logistic models (Polson, Scott and Windle 2013).\n- Sequential Monte Carlo samplers with a move step (Chopin 2002).\n- Simulation based Bayesian design (Müller and Parmigiani 1995).\n- Generative Bayesian computation (Polson, Ruggeri and Sokolov 2024).\n- AI agents as computerized systems that must withstand inspection (Sokolova and Sokolov 2026, Clinical Trials in Practice, chapter 9).\n\n#### New results\n\nNo new results of this chapter are catalogued.\n\n#### Key terms\n\nBayesian computation, conjugate update, quadrature, MCMC, Markov chain Monte Carlo, Gibbs sampler, Metropolis Hastings, Hamiltonian Monte Carlo, Stan, Polya Gamma, Pólya Gamma augmentation, logistic regression, sequential Monte Carlo, particle filter, simulation of trial designs, operating characteristics, generative Bayesian computation, neural network posterior, AI agent, large language model, computerized system validation, audit trail, FDA guidance"
@@ -268,8 +266,8 @@
    "title": "Distributions and Conjugate Updates",
    "stem": "A_distributions_and_conjugate_updates",
    "url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/main/summaries/A_distributions_and_conjugate_updates.md",
-   "first_page": "151",
-   "last_page": "154",
+   "first_page": "153",
+   "last_page": "156",
    "pages": 4,
    "summary_markdown": "https://raw.githubusercontent.com/VadimSokolov/bayesian_personalized_medicine/main/summaries/A_distributions_and_conjugate_updates.md",
    "summary": "This appendix collects the conjugate prior and posterior updates used in the book and its companion volume. The models are the beta binomial for response rates, the normal with known variance for a treatment effect such as a log hazard ratio, the normal with unknown variance (normal inverse gamma), the gamma Poisson and exponential survival model for event rates, the Dirichlet multinomial for categorical outcomes, and the normal hierarchical model. For each it gives the prior, the likelihood and the posterior. It gives the predictive distribution for the beta binomial, known variance normal and gamma Poisson models, the marginal Student t posterior for the unknown variance normal, and the effective sample size of the prior, the number of observations the prior is worth, for every model except the hierarchical one; for the hierarchical model it gives the conditional posterior with its shrinkage factor and the marginal posterior of tau. A worked check updates a prior worth 25 events with a hazard ratio of 0.8 from 100 events. A final section gives the information time approximation: the variance of a log hazard ratio estimate is about 4 divided by the number of events with one to one allocation, and a Brownian motion in information time describes the path of the score statistic. The appendix states standard facts and proves nothing new.\n\n#### From the literature\n\n- Conjugate families for exponential family likelihoods and their predictive distributions, as in standard Bayesian texts.\n- Power prior discounting of historical data (Ibrahim and Chen 2000), as used in the beta binomial entry.\n- The information time approximation for group sequential monitoring.\n\n#### New results\n\nNo new results of this appendix are catalogued.\n\n#### Key terms\n\nconjugate prior, beta binomial, normal normal, normal inverse gamma, gamma Poisson, exponential survival, Dirichlet multinomial, hierarchical normal model, effective sample size, predictive distribution, power prior, information time, log hazard ratio, Brownian motion"
@@ -279,8 +277,8 @@
    "title": "Notation",
    "stem": "B_notation",
    "url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/main/summaries/B_notation.md",
-   "first_page": "155",
-   "last_page": "156",
+   "first_page": "157",
+   "last_page": "158",
    "pages": 2,
    "summary_markdown": "https://raw.githubusercontent.com/VadimSokolov/bayesian_personalized_medicine/main/summaries/B_notation.md",
    "summary": "This appendix is the book wide table of notation for Bayesian Personalized Medicine. It lists each symbol with its usual meaning across the chapters and names the chapters where a meaning applies. The unknown parameter theta stands for the treatment effect in the worked cases, program economics and regulatory mechanisms chapters, for incremental net benefit in the value of information chapter, for the disease state in the Modal Doctor chapter, and for the full model parameter in the causal chapters. Other entries are the conditional average treatment effect tau of x, actions and action sets, utility U of theta and a (usually discounted quality adjusted life years), the risk aversion coefficient alpha, which in the regulatory mechanisms chapter is instead the false approval rate one over E star, the discount rate and discount factor, treatment rules, the wedge ratio kappa and information channel psi of the Modal Doctor chapter, Fisher information and the Ockham penalty, willingness to pay per QALY lambda, incremental QALYs and costs, net monetary benefit, the outcome regression, e values and the approval threshold E star. A symbol may carry a local meaning in one chapter if that chapter defines it. The appendix proves nothing.\n\n#### From the literature\n\n- Not applicable: this appendix only fixes notation.\n\n#### New results\n\nNo new results of this appendix are catalogued.\n\n#### Key terms\n\nnotation, symbols, theta, conditional average treatment effect, CATE, action set, utility, QALY, quality adjusted life year, risk aversion coefficient, discount rate, discount factor, treatment rule, wedge ratio, information channel, Fisher information, Ockham penalty, willingness to pay, net monetary benefit, NMB, outcome regression, e value, approval threshold, false approval rate"
@@ -303,7 +301,7 @@
    "url": "https://vsokolov.org/books/bayesian_personalized_medicine/results.html#severity_monotone_divergence",
    "source": "03-modal-doctor.qmd",
    "label": "prp-md-divergence",
-   "source_url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/v1.0.0/03-modal-doctor.qmd"
+   "source_url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/v1.0.1/03-modal-doctor.qmd"
   },
   {
    "id": "wedge_lower_bound",
@@ -321,7 +319,7 @@
    "url": "https://vsokolov.org/books/bayesian_personalized_medicine/results.html#wedge_lower_bound",
    "source": "03-modal-doctor.qmd",
    "label": "prp-md-wedge",
-   "source_url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/v1.0.0/03-modal-doctor.qmd"
+   "source_url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/v1.0.1/03-modal-doctor.qmd"
   },
   {
    "id": "undervaluation_of_posterior_yielding_actions",
@@ -339,7 +337,7 @@
    "url": "https://vsokolov.org/books/bayesian_personalized_medicine/results.html#undervaluation_of_posterior_yielding_actions",
    "source": "03-modal-doctor.qmd",
    "label": "prp-md-undervaluation",
-   "source_url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/v1.0.0/03-modal-doctor.qmd"
+   "source_url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/v1.0.1/03-modal-doctor.qmd"
   },
   {
    "id": "exchangeable_models_are_coherent",
@@ -357,7 +355,7 @@
    "url": "https://vsokolov.org/books/bayesian_personalized_medicine/results.html#exchangeable_models_are_coherent",
    "source": "04a-causal.qmd",
    "label": "prp-exchangeable",
-   "source_url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/v1.0.0/04a-causal.qmd"
+   "source_url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/v1.0.1/04a-causal.qmd"
   },
   {
    "id": "regret_of_the_bayes_policy",
@@ -375,13 +373,13 @@
    "url": "https://vsokolov.org/books/bayesian_personalized_medicine/results.html#regret_of_the_bayes_policy",
    "source": "05a-causal-decisions.qmd",
    "label": "prp-regret",
-   "source_url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/v1.0.0/05a-causal-decisions.qmd"
+   "source_url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/v1.0.1/05a-causal-decisions.qmd"
   },
   {
    "id": "enforcement_substitutes_for_restriction",
    "name": "Enforcement substitutes for restriction of the permitted analysis set",
    "printed": "Proposition 12.1",
-   "page": "122",
+   "page": "124",
    "chapter": "12",
    "status": "proved",
    "status_text": "proved",
@@ -393,13 +391,13 @@
    "url": "https://vsokolov.org/books/bayesian_personalized_medicine/results.html#enforcement_substitutes_for_restriction",
    "source": "11-mechanisms.qmd",
    "label": "prp-audit",
-   "source_url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/v1.0.0/11-mechanisms.qmd"
+   "source_url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/v1.0.1/11-mechanisms.qmd"
   },
   {
    "id": "phase2_specificity_cost_per_approval",
    "name": "Phase II specificity and cost per approved drug",
    "printed": "Proposition 13.1",
-   "page": "135",
+   "page": "137",
    "chapter": "13",
    "status": "proved",
    "status_text": "proved",
@@ -411,7 +409,7 @@
    "url": "https://vsokolov.org/books/bayesian_personalized_medicine/results.html#phase2_specificity_cost_per_approval",
    "source": "12-biotech.qmd",
    "label": "prp-specificity",
-   "source_url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/v1.0.0/12-biotech.qmd"
+   "source_url": "https://github.com/VadimSokolov/bayesian_personalized_medicine/blob/v1.0.1/12-biotech.qmd"
   }
  ]
 }

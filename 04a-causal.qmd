@@ -50,7 +50,7 @@ $$
 \operatorname{logit} \mathbb{P}(Y = 1 \mid T = t, X = x) = \alpha + \beta t + \gamma^\top x.
 $$ {#eq-logistic}
 
-Write $\theta = (\alpha, \beta, \gamma)$. The inferential content of the analysis is the posterior $\pi(\theta \mid \text{data})$. Each unit has potential outcomes $Y(0)$ and $Y(1)$, the outcomes it would show under control and under treatment. Consistency means that the observed outcome is $Y = Y(T)$. Ignorability given $x$ means that the pair $(Y(0), Y(1))$ is independent of $T$ given $X = x$, with units assigned independently given their covariates; strong ignorability adds $0 < \mathbb{P}(T = 1 \mid X = x) < 1$. Under consistency and ignorability given $x$, and if the conditional law of the outcome carries over to the population of interest, the treatment contrasts of @eq-logistic are causal effects. Given any population of covariate values, represented by a law $Q$, the average treatment effect is
+Write $\theta = (\alpha, \beta, \gamma)$. The inferential content of the analysis is the posterior $\pi(\theta \mid \text{data})$. Each unit has potential outcomes $Y(0)$ and $Y(1)$, the outcomes it would show under control and under treatment. Consistency means that the observed outcome is $Y = Y(T)$. Ignorability given $x$ means that the pair $(Y(0), Y(1))$ is independent of $T$ given $X = x$, with units assigned independently given their covariates; strong ignorability adds $0 < \mathbb{P}(T = 1 \mid X = x) < 1$. Under consistency and strong ignorability given $x$, and if the conditional law of the outcome carries over to the population of interest, the treatment contrasts of @eq-logistic are causal effects. Given any population of covariate values, represented by a law $Q$, the average treatment effect is
 
 $$
 \tau_Q(\theta) = \int \bigl\{ \operatorname{expit}(\alpha + \beta + \gamma^\top x) - \operatorname{expit}(\alpha + \gamma^\top x) \bigr\} \, Q(dx).
@@ -282,7 +282,7 @@ The integral is constant in $\theta$ and $Y_{\mathrm{mis}}$, so it drops out. In
 
 Randomization guarantees ignorability by design, because a random number generator does not look at the potential outcomes. This is the precise sense in which randomization matters to a Bayesian: without it the outcome model must also model the teachers. Selection on recorded variables is ignorable conditional on them. The Lanarkshire teachers also went by apparent nourishment; if that unrecorded information predicted growth, the analysis must model the teachers or report its sensitivity to them.
 
-**Randomization and the likelihood principle.** The likelihood principle says inference should depend on the data only through the likelihood, and the randomization distribution is not part of it. Randomization does not change the likelihood of the observed data under a correct model; it makes the correct model easier to write down, and so insures against the analyst's ignorance of the selection process.
+**Randomization and the likelihood principle.** The likelihood principle says inference should depend on the data only through the likelihood, and the randomization distribution is not part of it. Every ignorable assignment mechanism, randomized or not, leads to the same posterior for $\theta$ (@thm-rubin); randomization makes the assignment ignorable by design, and so insures against the analyst's ignorance of the selection process.
 
 @kadane1990 argue that randomization protects the experimenter against others' suspicion: she may trust that her allocation was unrelated to outcomes, but her reader cannot unless she randomized.
 
@@ -332,7 +332,7 @@ $$
 
 where $\sigma_\varepsilon^2 = \sigma^2(1 - \rho_{\mathrm{w}})$ is the within pair residual variance, so the posterior variance is the paired variance above and $\sigma_\eta^2$ drops out. Randomization within pairs makes the assignment ignorable conditional on the pair, so the theory of this section applies directly. The coin toss within pairs also makes the assignment mechanism ancillary, whatever the teachers saw [@polson2026causality].
 
-A hierarchical extension, $\tau_j \sim N(\tau, \sigma_\tau^2)$, allows effects to vary across pairs. If $\tau_j$ is independent of $\eta_j$, the milk and control children's growth variances differ by $\sigma_\tau^2$, so the data say how much effects vary between families; if they are correlated, $\sigma_\tau^2$ is not identified.
+A hierarchical extension, $\tau_j \sim N(\tau, \sigma_\tau^2)$ with the variance components now unknown, allows effects to vary across pairs. If $\tau_j$ is independent of $\eta_j$, the milk and control children's growth variances differ by $\sigma_\tau^2$, so the data say how much effects vary between families; if they are correlated, $\sigma_\tau^2$ is not identified.
 
 ### Randomization inference and Bayesian inference
 

@@ -8,14 +8,14 @@ A symbol may carry a local meaning in one chapter if that chapter defines it. Th
 | $\tau(x)$ | conditional average treatment effect in the causal chapters; $\tau$ is also the between unit SD in hierarchical models, where defined locally |
 | $a$, $\mathcal{A}$ | action, action set |
 | $U(\theta,a)$ | utility, usually discounted QALYs |
-| $\alpha$ | risk aversion coefficient (@sec-utility); coefficient of aversion to uncertainty about the state probabilities (@sec-modal-doctor); false approval rate $1/E^\star$ (@sec-mechanisms) |
+| $\alpha$ | risk aversion coefficient (@sec-utility); coefficient of aversion to uncertainty about the state probabilities (@sec-modal-doctor); bound $1/E^\star$ on the false approval rate (@sec-mechanisms) |
 | $r$, $\beta$ | discount rate, per period discount factor $\beta = e^{-r}$ |
 | $\pi$, $\pi_n$ | prior and posterior of $\theta$ (@sec-causal-decisions); elsewhere a probability defined locally |
 | $d$ | treatment rule or policy |
 | $\kappa$ | wedge ratio $\Delta U_{\text{tail}}/\Delta C$, with $\Delta C$ the morbidity cost at the modal state, a utility (@sec-modal-doctor) |
 | $\psi_a$ | information channel of action $a$ (@sec-modal-doctor); in @sec-heterogeneity $\psi$ is the target estimand |
 | $n$ | sample size |
-| $N$ | population treated after the trial (@sec-voi, @sec-mechanisms) |
+| $N$ | patient population affected by the decision, including trial participants (@sec-voi); future patient population (@sec-mechanisms) |
 | $J$ | number of sponsors (@sec-mechanisms) |
 | $I_n$ | Fisher information after $n$ observations, $n/\sigma^2$ for a normal mean |
 | $L_n$ | Ockham penalty $\log(1+I_n\tau^2)$, with $\tau^2$ the prior variance of the effect |

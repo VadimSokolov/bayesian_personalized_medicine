@@ -111,7 +111,7 @@ The companion volume's reanalysis of the GUSTO trial found that tPA very probabl
 
 ## Expected net gain and the sponsor's problem
 
-For a sponsor the population is the market and the value is profit, but the arithmetic is the same. Let $V$ be the net present value of an approved drug per unit of effect, and let the regulator approve if the posterior mean of $\theta$ exceeds a threshold $\theta_R$, and let $c$ be the trial cost per patient per arm, so that a trial with $n$ patients per arm costs $c\, n$. Then the value of a trial of size $n$ is
+For a sponsor the population is the market and the value is profit, but the arithmetic is the same. Let $V$ be the net present value of an approved drug per unit of effect, and let the regulator approve if the posterior mean of $\theta$ exceeds a threshold $\theta_R$, and let $c$ be the cost of enrolling one patient in each arm, so that a trial with $n$ patients per arm costs $c\, n$. Then the value of a trial of size $n$ is
 
 $$
 G(n) = V\, \mathbb{E}\left[\mu_1 \mathbf{1}\{\mu_1 > \theta_R\}\right] - c\, n,
@@ -143,7 +143,7 @@ $$ {#eq-vacc}
 
 The last form shows the structure. For small $r\Delta$ the final factor is close to one, and the value is (time saved) $\times$ (probability of a useful result) $\times$ (value per unit time of the result), multiplied by the discount factor $e^{-r T}$ for the wait. Three consequences follow. The value is linear in $p$, so a long shot is worth little even if the result would be large. It is linear in $v$ and nearly linear in $\Delta$, so a disease with a high annual burden justifies more spending on speed. And it falls as $T$ rises, because a distant result is discounted.
 
-The time saved in recruitment is not the time saved in discovery. Genotyping, analysis and replication take their own time after the families are enrolled, so $\Delta$ is smaller than the accrual time saved. A defensible analysis therefore treats $\Delta$ as an uncertain quantity with its own distribution, and the enrollment model of the companion volume supplies only the upper end of it.
+The time saved in recruitment is not the time saved in discovery. Genotyping, analysis and replication take their own time after the families are enrolled, and under slow recruitment much of that work proceeds while later families are still being found, whereas after a fast appeal it all waits on laboratory capacity, so $\Delta$ is smaller than the accrual time saved. A defensible analysis therefore treats $\Delta$ as an uncertain quantity with its own distribution, and the enrollment model of the companion volume supplies only the upper end of it.
 
 ```{r}
 #| label: tbl-voi-accel
@@ -180,7 +180,7 @@ With a mean payoff of $-5$ million dollars and a standard deviation of 10 millio
 
 ### Putting the pieces together
 
-The total value of the appeal is $V_{\mathrm{acc}} + V_{\mathrm{opt}}$ minus its cost and minus any loss from lower quality per family. Under the hypothetical inputs above, with $p = 0.2$, $\Delta = 2$, $m = -5$ and $s = 10$, the sum is about 19 million dollars, of which the option is about one tenth. The point of the example is the decomposition, not the sum. The acceleration term depends on $p$, $\Delta$, $v$, $T$ and $r$, and a reasoned range for each would turn @tbl-voi-accel into an interval. The option term depends on two inputs, and it matters most, relative to the total, when the main question is a long shot, because $V_{\mathrm{acc}}$ is then small while $V_{\mathrm{opt}}$ does not depend on $p$. The same two terms apply to any decision to speed up enrollment, such as adding trial sites, running a registry in parallel with a trial or banking biospecimens for later study.
+If the ordinary program would not have produced a usable registry and sample bank, the total value of the appeal is $V_{\mathrm{acc}} + V_{\mathrm{opt}}$ minus its cost and minus any loss from lower quality per family; otherwise only the part of $V_{\mathrm{opt}}$ that the ordinary program would not deliver counts. Under the hypothetical inputs above, with $p = 0.2$, $\Delta = 2$, $m = -5$ and $s = 10$, the sum is about 19 million dollars, of which the option is about one tenth. The point of the example is the decomposition, not the sum. The acceleration term depends on $p$, $\Delta$, $v$, $T$ and $r$, and a reasoned range for each would turn @tbl-voi-accel into an interval. The option term depends on two inputs, and it matters most, relative to the total, when the main question is a long shot, because $V_{\mathrm{acc}}$ is then small while $V_{\mathrm{opt}}$ does not depend on $p$. The same two terms apply to any decision to speed up enrollment, such as adding trial sites, running a registry in parallel with a trial or banking biospecimens for later study.
 
 The calculation also states what evidence would sharpen it. A foundation could ask for the distribution of $\Delta$ from the time between enrollment and each downstream milestone in comparable studies, for $p$ from the success rates of comparable genetic studies, and for $m$ and $s$ from the record of studies that used earlier cohorts. Those quantities are knowable in principle, and each would replace a hypothetical input in the tables with a number whose source can be cited.
 
